@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Project Management — Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="dashboard-page">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="logo.svg" alt="ATMOS logo" width="40" height="40">
+        <div>
+          <div class="sidebar-title">ATMOS CLIMATE INDUSTRIES</div>
+          <div class="sidebar-subtitle">Project Portal</div>
+        </div>
+      </div>
+      <nav class="sidebar-menu">
+        <a class="active" href="#">Dashboard</a>
+        <a href="quotation.html">Quotation</a>
+        <a href="projects.html">Projects</a>
+        <a href="billing.html">Billing</a>
+        <a href="#">Sales</a>
+        <a href="#">Calendar</a>
+        <a href="#">Map</a>
+        <a href="#">Directory</a>
+        <a href="#">Activity Logs</a>
+        <a href="#">Calibration Queue</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">Signed in as</div>
+        <div class="sidebar-user-name">Seismo Philippines</div>
+        <button id="logoutBtn" class="logout-btn">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1>Dashboard</h1>
+          <p>Welcome back, Admin<br>Here's what's happening today.</p>
+        </div>
+        <div class="header-actions">
+          <div class="filter-card">
+            <span class="filter-label">View by</span>
+            <select>
+              <option>Per year</option>
+              <option>Per month</option>
+            </select>
+          </div>
+          <div class="filter-card">
+            <span class="filter-label">Year</span>
+            <select>
+              <option>2026</option>
+              <option>2025</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <section class="dashboard-columns">
+        <div class="dashboard-column">
+          <div class="column-title">Sales</div>
+
+          <article class="metric-card donut-card">
+            <div class="metric-label">Quotation Status Mix</div>
+            <div class="donut-wrap">
+              <div id="salesDonutChart" class="sales-donut" role="img" aria-label="Quotation status distribution chart"></div>
+              <div class="donut-center">
+                <div id="salesDonutTotal" class="donut-total">0</div>
+                <div class="donut-caption">Quotations</div>
+              </div>
+            </div>
+            <ul id="salesDonutLegend" class="donut-legend"></ul>
+          </article>
+
+          <article class="metric-card">
+            <div class="metric-label">Quotation Pipeline</div>
+            <div id="salesPipelineValue" class="metric-value">₱0</div>
+            <div id="salesPipelineNote" class="metric-note">0 quotations recorded</div>
+          </article>
+
+          <article class="metric-card">
+            <div class="metric-label">Purchase Orders</div>
+            <div class="metric-value">₱520,750</div>
+            <div class="metric-note">P.O. amounts in 2026</div>
+          </article>
+        </div>
+
+        <div class="dashboard-column">
+          <div class="column-title">Operations</div>
+
+          <article class="metric-card">
+            <div class="metric-label">Total Projects</div>
+            <div class="metric-value">250</div>
+            <div class="metric-note">246 active</div>
+          </article>
+
+          <article class="metric-card">
+            <div class="metric-label">Service Visits</div>
+            <div class="metric-value">0</div>
+            <div class="metric-note">0 in 2026</div>
+          </article>
+
+          <article class="metric-card">
+            <div class="metric-label">PMS Reports</div>
+            <div class="metric-value">0</div>
+            <div class="metric-note">0 generated</div>
+          </article>
+
+          <article class="metric-card">
+            <div class="metric-label">Activities</div>
+            <div class="metric-value">2</div>
+            <div class="metric-note">0 pending closure</div>
+          </article>
+        </div>
+
+        <div class="dashboard-column">
+          <div class="column-title">Finance</div>
+
+          <article class="metric-card">
+            <div class="metric-label">For Billing</div>
+            <div class="metric-value">₱0</div>
+            <div class="metric-note">0 ready to bill in 2026</div>
+          </article>
+
+          <article class="metric-card">
+            <div class="metric-label">Collected</div>
+            <div class="metric-value">₱0</div>
+            <div class="metric-note">0 P.O. collected in 2026</div>
+          </article>
+
+          <article class="metric-card">
+            <div class="metric-label">Billed</div>
+            <div class="metric-value">₱0</div>
+            <div class="metric-note">0 billed in 2026</div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function parseMoney(value){
+      const normalized = String(value || '').replace(/[^0-9.]/g, '');
+      const parsed = parseFloat(normalized);
+      return Number.isNaN(parsed) ? 0 : parsed;
+    }
+
+    function formatCurrency(value){
+      return `₱${Number(value || 0).toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
+    }
+
+    function loadQuotationStatusDonut(){
+      const statusColors = {
+        Preparing: '#f59e0b',
+        Submitted: '#0ea5e9',
+        Revised: '#64748b',
+        Cancelled: '#6b7280',
+        'Under Review': '#475569',
+        Rejected: '#ef4444',
+        'On hold': '#f97316',
+        Approved: '#16a34a'
+      };
+
+      let quotations = [];
+      try{
+        quotations = JSON.parse(localStorage.getItem('quotations')) || [];
+      }catch(e){
+        quotations = [];
+      }
+
+      const total = quotations.length;
+      const counts = {};
+      let pipelineAmount = 0;
+
+      quotations.forEach(item => {
+        const status = item.status || 'Preparing';
+        counts[status] = (counts[status] || 0) + 1;
+        pipelineAmount += parseMoney(item.quotationAmount);
+      });
+
+      const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+      const donut = document.getElementById('salesDonutChart');
+      const legend = document.getElementById('salesDonutLegend');
+      const totalEl = document.getElementById('salesDonutTotal');
+      const pipelineValueEl = document.getElementById('salesPipelineValue');
+      const pipelineNoteEl = document.getElementById('salesPipelineNote');
+
+      totalEl.textContent = String(total);
+      pipelineValueEl.textContent = formatCurrency(pipelineAmount);
+      pipelineNoteEl.textContent = `${total} quotation${total === 1 ? '' : 's'} recorded`;
+
+      if(total === 0){
+        donut.style.background = 'conic-gradient(#e2e8f0 0 100%)';
+        legend.innerHTML = '<li class="donut-legend-item"><span class="legend-dot" style="background:#e2e8f0"></span>No quotations yet</li>';
+        return;
+      }
+
+      let runningPercent = 0;
+      const gradientStops = [];
+      const legendItems = [];
+
+      entries.forEach(([status, count]) => {
+        const percent = (count / total) * 100;
+        const color = statusColors[status] || '#334155';
+        const start = runningPercent;
+        const end = runningPercent + percent;
+        gradientStops.push(`${color} ${start}% ${end}%`);
+        runningPercent = end;
+        legendItems.push(`<li class="donut-legend-item"><span class="legend-dot" style="background:${color}"></span>${status} (${count})</li>`);
+      });
+
+      donut.style.background = `conic-gradient(${gradientStops.join(', ')})`;
+      legend.innerHTML = legendItems.join('');
+    }
+
+    loadQuotationStatusDonut();
+
+    document.getElementById('logoutBtn').addEventListener('click', function(){
+      try{ localStorage.removeItem('demo_logged_in'); }catch(e){}
+      window.location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>

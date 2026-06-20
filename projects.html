@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Projects — ATMOS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="dashboard-page">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="logo.svg" alt="ATMOS logo" width="40" height="40">
+        <div>
+          <div class="sidebar-title">ATMOS CLIMATE INDUSTRIES</div>
+          <div class="sidebar-subtitle">Project Portal</div>
+        </div>
+      </div>
+      <nav class="sidebar-menu">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="quotation.html">Quotation</a>
+        <a class="active" href="projects.html">Projects</a>
+        <a href="billing.html">Billing</a>
+        <a href="#">Sales</a>
+        <a href="#">Calendar</a>
+        <a href="#">Map</a>
+        <a href="#">Directory</a>
+        <a href="#">Activity Logs</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">Signed in as</div>
+        <div class="sidebar-user-name">Seismo Philippines</div>
+        <button id="logoutBtn" class="logout-btn">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1>Projects</h1>
+          <p>Projects created from approved quotations.</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="header-left">
+          <div class="search-area">
+            <input id="projectSearchInput" class="search-input" placeholder="Search Project No, Project Name...">
+          </div>
+
+          <div class="filters-row">
+            <button id="projectNoFilterBtn" class="pill-btn active" type="button">Project No</button>
+            <button id="projectNameFilterBtn" class="pill-btn" type="button">Project Name</button>
+            <div class="filter-dropdown" id="projectSalesOfficerFilterDropdown">
+              <button id="projectSalesOfficerFilterBtn" class="pill-btn" type="button" aria-expanded="false">Sales Officer</button>
+              <div id="projectSalesOfficerFilterMenu" class="filter-dropdown-menu" role="menu" aria-label="Project sales officer filter options">
+                <label class="filter-check-item"><input type="checkbox" value="Reginald De Leon"> Reginald De Leon</label>
+                <label class="filter-check-item"><input type="checkbox" value="Jade Angelo Bartonado"> Jade Angelo Bartonado</label>
+                <label class="filter-check-item"><input type="checkbox" value="Jhayvee Javier"> Jhayvee Javier</label>
+                <label class="filter-check-item"><input type="checkbox" value="Darwin Maldia"> Darwin Maldia</label>
+                <label class="filter-check-item"><input type="checkbox" value="Junjon Aquino"> Junjon Aquino</label>
+              </div>
+            </div>
+            <div class="filter-dropdown" id="projectStatusFilterDropdown">
+              <button id="projectStatusFilterBtn" class="pill-btn" type="button" aria-expanded="false">Status</button>
+              <div id="projectStatusFilterMenu" class="filter-dropdown-menu" role="menu" aria-label="Project status filter options">
+                <label class="filter-check-item"><input type="checkbox" value="Approved"> Approved</label>
+                <label class="filter-check-item"><input type="checkbox" value="New Project"> New Project</label>
+                <label class="filter-check-item"><input type="checkbox" value="PreInstallation"> PreInstallation</label>
+                <label class="filter-check-item"><input type="checkbox" value="Ongoing Installation"> Ongoing Installation</label>
+                <label class="filter-check-item"><input type="checkbox" value="Ongoing Commissioning"> Ongoing Commissioning</label>
+                <label class="filter-check-item"><input type="checkbox" value="For Turnover"> For Turnover</label>
+                <label class="filter-check-item"><input type="checkbox" value="Post Installation"> Post Installation</label>
+                <label class="filter-check-item"><input type="checkbox" value="Cancelled"> Cancelled</label>
+                <label class="filter-check-item"><input type="checkbox" value="On Hold"> On Hold</label>
+                <label class="filter-check-item"><input type="checkbox" value="Completed"> Completed</label>
+              </div>
+            </div>
+            <button id="projectClientFilterBtn" class="pill-btn" type="button">Client</button>
+            <button id="projectContactPersonFilterBtn" class="pill-btn" type="button">Contact Person</button>
+            <button id="projectAmountFilterBtn" class="pill-btn" type="button">Amount</button>
+            <button id="projectDateFilterBtn" class="pill-btn" type="button">Date</button>
+          </div>
+
+          <div id="projectSourceNotice" class="project-source-notice"></div>
+        </div>
+        <div class="header-right">
+          <button id="createProjectBtn" class="create-quote-btn" type="button">+ New Project</button>
+        </div>
+      </div>
+
+      <section class="project-list-wrap">
+        <div id="projectCardsList" class="sales-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="projectModal" class="modal">
+    <div class="modal-content project-modal-content">
+      <div class="project-form-card">
+          <div class="modal-header">
+            <h2>Project Form</h2>
+            <button class="modal-close project-modal-close">&times;</button>
+          </div>
+          <form id="projectForm" class="quotation-form project-quotation-form">
+            <p class="form-intro">Review quotation details below and complete the project setup information.</p>
+
+            <div class="form-section">
+              <div class="form-label">Your portal account <span class="required">*</span></div>
+              <div class="form-hint">Verify your account before saving this project.</div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Email <span class="required">*</span></label>
+                  <input id="projectAccountEmail" type="email" placeholder="name@company.com" required>
+                </div>
+                <div class="form-group">
+                  <label>Password <span class="required">*</span></label>
+                  <input id="projectAccountPassword" type="password" placeholder="••••••••" required>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="button" id="projectVerifyBtn" class="verify-btn">Verify account</button>
+              </div>
+            </div>
+
+            <div class="section-divider">Project Details</div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Project Name</label>
+                <input id="projectName" type="text" required>
+              </div>
+              <div class="form-group">
+                <label>Project Source Quotation No</label>
+                <input id="projectQuotationRef" type="text" readonly>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Business Unit</label>
+                <input id="projectBusinessUnit" type="text" readonly>
+              </div>
+              <div class="form-group">
+                <label>Sales Officer</label>
+                <input id="projectSalesOfficer" type="text" readonly>
+              </div>
+            </div>
+
+            <div class="section-divider">Client Details</div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Client Company</label>
+                <input id="projectCompany" type="text">
+              </div>
+              <div class="form-group">
+                <label>Company Address</label>
+                <input id="projectAddress" type="text">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Contact Person</label>
+                <input id="projectContactPerson" type="text">
+              </div>
+              <div class="form-group">
+                <label>Contact No</label>
+                <input id="projectContactNo" type="text">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Email</label>
+                <input id="projectEmail" type="email">
+              </div>
+              <div class="form-group">
+                <label>Approved Amount</label>
+                <input id="projectAmount" type="text" readonly>
+              </div>
+            </div>
+
+            <div class="section-divider">Project Tracking</div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Date Submitted</label>
+                <input id="projectDateSubmitted" type="text" readonly>
+              </div>
+              <div class="form-group">
+                <label>Project Status</label>
+                <input id="projectStatus" type="text" value="New Project" readonly>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Start Date</label>
+                <input id="projectStartDate" type="date">
+              </div>
+              <div class="form-group">
+                <label>Target Completion Date</label>
+                <input id="projectTargetCompletionDate" type="date">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Upload Purchase Order</label>
+                <input id="projectPurchaseOrder" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png">
+              </div>
+              <div class="form-group"></div>
+            </div>
+
+            <div class="form-section">
+              <label>Notes</label>
+              <textarea id="projectNotes" rows="5"></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button id="projectFormCancelBtn" type="button" class="btn-secondary project-modal-close-btn">Cancel</button>
+              <button id="projectFormResetBtn" type="button" class="btn-secondary">Clear</button>
+              <button id="projectSaveBtn" type="submit" class="btn-primary" disabled>Save Project</button>
+            </div>
+          </form>
+        </div>
+      </div>
+  </div>
+
+  <div id="projectStatusModal" class="modal">
+    <div class="modal-content" style="max-width:620px;">
+      <div class="modal-header">
+        <h2>Update Project Status</h2>
+        <button type="button" id="projectStatusModalCloseBtn" class="status-modal-close">&times;</button>
+      </div>
+      <form id="projectStatusForm" class="quotation-form">
+        <p class="form-intro">Verify your account first, then select the new project status.</p>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email <span class="required">*</span></label>
+            <input type="email" id="projectStatusEmail" placeholder="name@company.com" required>
+          </div>
+          <div class="form-group">
+            <label>Password <span class="required">*</span></label>
+            <input type="password" id="projectStatusPassword" placeholder="••••••••" required>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" id="projectStatusVerifyBtn" class="verify-btn">Verify account</button>
+        </div>
+
+        <div class="form-section">
+          <label>Project Status <span class="required">*</span></label>
+          <select id="projectStatusSelect" disabled required>
+            <option value="New Project">New Project</option>
+            <option value="PreInstallation">PreInstallation</option>
+            <option value="Ongoing Installation">Ongoing Installation</option>
+            <option value="Ongoing Commissioning">Ongoing Commissioning</option>
+            <option value="For Turnover">For Turnover</option>
+            <option value="Post Installation">Post Installation</option>
+            <option value="Cancelled">Cancelled</option>
+            <option value="On Hold">On Hold</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+
+        <div class="form-section">
+          <label>Total Accomplishment</label>
+          <input id="projectStatusAccomplishment" type="text" placeholder="0.0000" inputmode="decimal" pattern="^\d{1,3}\.\d{4}$" disabled>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" id="projectStatusCancelBtn" class="btn-secondary">Cancel</button>
+          <button type="submit" id="projectStatusSaveBtn" class="btn-primary" disabled>Update Status</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="projectFinancialModal" class="modal">
+    <div class="modal-content" style="max-width:560px;">
+      <div class="modal-header">
+        <h2 id="projectFinancialModalTitle">Update Financials</h2>
+        <button type="button" id="projectFinancialModalCloseBtn" class="status-modal-close">&times;</button>
+      </div>
+      <form id="projectFinancialForm" class="quotation-form">
+        <p class="form-intro">Verify your account first, then update the amount.</p>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email <span class="required">*</span></label>
+            <input type="email" id="projectFinancialEmail" placeholder="name@company.com" required>
+          </div>
+          <div class="form-group">
+            <label>Password <span class="required">*</span></label>
+            <input type="password" id="projectFinancialPassword" placeholder="••••••••" required>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" id="projectFinancialVerifyBtn" class="verify-btn">Verify account</button>
+        </div>
+
+        <div class="form-section">
+          <label id="projectFinancialAmountLabel">Amount <span class="required">*</span></label>
+          <input id="projectFinancialAmount" type="text" placeholder="0.00" disabled required>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" id="projectFinancialCancelBtn" class="btn-secondary">Cancel</button>
+          <button type="submit" id="projectFinancialSaveBtn" class="btn-primary" disabled>Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const PORTAL_EMAIL = 'SeismoPhilippines@gmail.com';
+    const PORTAL_PASSWORD = 'SeismoPhilippines2026';
+    const PROJECT_STATUS_OPTIONS = [
+      'New Project',
+      'PreInstallation',
+      'Ongoing Installation',
+      'Ongoing Commissioning',
+      'For Turnover',
+      'Post Installation',
+      'Cancelled',
+      'On Hold',
+      'Completed'
+    ];
+
+    function getStoredApprovedQuotation(){
+      try{
+        const raw = localStorage.getItem('approved_quotation_for_project_form');
+        return raw ? JSON.parse(raw) : null;
+      }catch(e){
+        return null;
+      }
+    }
+
+    function setNotice(message, type){
+      const notice = document.getElementById('projectSourceNotice');
+      notice.textContent = message || '';
+      notice.className = `project-source-notice ${type || ''}`.trim();
+      notice.style.display = message ? '' : 'none';
+    }
+
+    function getStoredProjects(){
+      try{
+        return JSON.parse(localStorage.getItem('projects')) || [];
+      }catch(e){
+        return [];
+      }
+    }
+
+    function getApprovedQuotations(){
+      try{
+        const quotations = JSON.parse(localStorage.getItem('quotations')) || [];
+        return quotations.filter(item => (item.status || '').toLowerCase() === 'approved');
+      }catch(e){
+        return [];
+      }
+    }
+
+    function saveStoredProjects(projects){
+      localStorage.setItem('projects', JSON.stringify(projects));
+    }
+
+    function getProjectCreationYear(project){
+      const candidate = project.createdAt || project.dateSubmitted;
+      if(!candidate){
+        return String(new Date().getFullYear());
+      }
+      const parsedDate = new Date(candidate);
+      const year = parsedDate.getFullYear();
+      return Number.isNaN(year) ? String(new Date().getFullYear()) : String(year);
+    }
+
+    function getProjectCreationSortValue(project){
+      const candidate = project.createdAt || project.dateSubmitted;
+      if(!candidate){
+        return 0;
+      }
+      const parsedDate = new Date(candidate);
+      const timestamp = parsedDate.getTime();
+      return Number.isNaN(timestamp) ? 0 : timestamp;
+    }
+
+    function formatProjectCardId(year, sequence){
+      return `PRJ${year}-${String(sequence).padStart(3, '0')}`;
+    }
+
+    function applyProjectOrderIds(projects){
+      const sorted = [...projects].sort((a, b) => {
+        const timeDiff = getProjectCreationSortValue(a) - getProjectCreationSortValue(b);
+        if(timeDiff !== 0){
+          return timeDiff;
+        }
+        return getProjectStorageKey(a).localeCompare(getProjectStorageKey(b));
+      });
+
+      const countersByYear = {};
+      const idByKey = {};
+      sorted.forEach(project => {
+        const year = getProjectCreationYear(project);
+        countersByYear[year] = (countersByYear[year] || 0) + 1;
+        idByKey[getProjectStorageKey(project)] = formatProjectCardId(year, countersByYear[year]);
+      });
+
+      return projects.map(project => ({
+        ...project,
+        projectId: idByKey[getProjectStorageKey(project)] || project.projectId
+      }));
+    }
+
+    function getProjectStorageKey(project){
+      if(project.sourceQuotationId !== null && project.sourceQuotationId !== undefined){
+        return `quotation:${project.sourceQuotationId}`;
+      }
+      return `ref:${project.sourceQuotationRef || ''}`;
+    }
+
+    function upsertProjectRecord(project){
+      const projects = getStoredProjects();
+      const storageKey = getProjectStorageKey(project);
+      const existingIndex = projects.findIndex(item => getProjectStorageKey(item) === storageKey);
+
+      if(existingIndex >= 0){
+        projects[existingIndex] = {
+          ...projects[existingIndex],
+          ...project,
+          storageKey,
+          updatedAt: new Date().toISOString()
+        };
+      } else {
+        projects.unshift({
+          ...project,
+          storageKey
+        });
+      }
+
+      saveStoredProjects(projects);
+      return projects;
+    }
+
+    function createProjectCardData(quotation, matchedProject){
+      return {
+        storageKey: matchedProject?.storageKey || `quotation:${quotation.id}`,
+        projectId: matchedProject?.projectId || '',
+        sourceQuotationId: quotation.id,
+        sourceQuotationRef: quotation.quotationRefNo || '',
+        projectName: matchedProject?.projectName || quotation.projectName || '',
+        businessUnit: matchedProject?.businessUnit || quotation.businessUnit || '',
+        salesOfficer: matchedProject?.salesOfficer || quotation.salesOfficer || '',
+        companyName: matchedProject?.companyName || quotation.companyName || '',
+        companyAddress: matchedProject?.companyAddress || quotation.companyAddress || '',
+        contactPerson: matchedProject?.contactPerson || quotation.contactPerson || '',
+        contactNo: matchedProject?.contactNo || quotation.contactNo || '',
+        email: matchedProject?.email || quotation.email || '',
+        dateSubmitted: matchedProject?.dateSubmitted || quotation.dateSubmitted || '',
+        startDate: matchedProject?.startDate || '',
+        targetCompletionDate: matchedProject?.targetCompletionDate || '',
+        purchaseOrderFileName: matchedProject?.purchaseOrderFileName || '',
+        purchaseOrderFileDataUrl: matchedProject?.purchaseOrderFileDataUrl || '',
+        amount: matchedProject?.amount || (quotation.quotationAmount ? `₱${quotation.quotationAmount}` : ''),
+        projectStatus: matchedProject?.projectStatus || 'Approved',
+        totalAccomplishment: matchedProject?.totalAccomplishment || '',
+        expensesAmount: matchedProject?.expensesAmount || '',
+        billingsAmount: matchedProject?.billingsAmount || '',
+        saleTypes: matchedProject?.saleTypes || quotation.saleTypes || [],
+        notes: matchedProject?.notes || quotation.notes || '',
+        revisionCount: matchedProject?.revisionCount || 0,
+        createdAt: matchedProject?.createdAt || quotation.dateSubmitted || '',
+        isSavedProject: Boolean(matchedProject)
+      };
+    }
+
+    function getProjectCardsData(){
+      const projects = getStoredProjects();
+      const approvedQuotations = getApprovedQuotations();
+
+      const projectCards = approvedQuotations.map(quotation => {
+        const matchedProject = projects.find(item =>
+          (item.sourceQuotationId !== null && item.sourceQuotationId === quotation.id)
+          || (item.sourceQuotationRef && item.sourceQuotationRef === quotation.quotationRefNo)
+        );
+
+        return createProjectCardData(quotation, matchedProject);
+      });
+
+      projects.forEach(project => {
+        const alreadyIncluded = projectCards.some(item => getProjectStorageKey(item) === getProjectStorageKey(project));
+
+        if(!alreadyIncluded){
+          projectCards.push({
+            storageKey: getProjectStorageKey(project),
+            projectId: project.projectId || '',
+            sourceQuotationId: project.sourceQuotationId ?? null,
+            sourceQuotationRef: project.sourceQuotationRef || '',
+            projectName: project.projectName || '',
+            businessUnit: project.businessUnit || '',
+            salesOfficer: project.salesOfficer || '',
+            companyName: project.companyName || '',
+            companyAddress: project.companyAddress || '',
+            contactPerson: project.contactPerson || '',
+            contactNo: project.contactNo || '',
+            email: project.email || '',
+            dateSubmitted: project.dateSubmitted || '',
+            startDate: project.startDate || '',
+            targetCompletionDate: project.targetCompletionDate || '',
+            purchaseOrderFileName: project.purchaseOrderFileName || '',
+            purchaseOrderFileDataUrl: project.purchaseOrderFileDataUrl || '',
+            amount: project.amount || '',
+            projectStatus: project.projectStatus || 'New Project',
+            totalAccomplishment: project.totalAccomplishment || '',
+            expensesAmount: project.expensesAmount || '',
+            billingsAmount: project.billingsAmount || '',
+            saleTypes: project.saleTypes || [],
+            notes: project.notes || '',
+            revisionCount: project.revisionCount || 0,
+            createdAt: project.createdAt || project.dateSubmitted || '',
+            isSavedProject: true
+          });
+        }
+      });
+
+      return applyProjectOrderIds(projectCards);
+    }
+
+    function escapeHtml(value){
+      return String(value || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderProjectCards(){
+      const list = document.getElementById('projectCardsList');
+      let projectCards = getProjectCardsData();
+      projectCards = projectCards.filter(matchesProjectSearchFilter);
+      projectCards = projectCards.filter(matchesProjectSalesOfficerFilter);
+      projectCards = projectCards.filter(matchesProjectStatusFilter);
+      projectCards = sortProjectCards(projectCards);
+
+      if(projectCards.length === 0){
+        list.innerHTML = '<div class="project-empty">No saved projects yet.</div>';
+        return;
+      }
+
+      list.innerHTML = '';
+      projectCards.forEach(project => {
+        const card = document.createElement('article');
+        card.className = 'sale-card project-sale-card';
+        card.dataset.projectKey = project.storageKey || '';
+        card.innerHTML = `
+          <div class="sale-header">
+            <div class="sale-header-top">
+              <div class="sale-meta">${escapeHtml(project.sourceQuotationRef || '')}</div>
+              <div class="sale-card-id">${escapeHtml(project.projectId || '')}</div>
+            </div>
+            <div class="sale-header-main">
+              <div class="sale-title">${escapeHtml(project.projectName || '')}</div>
+            </div>
+          </div>
+          <div class="sale-tags">
+            <span class="tag">${escapeHtml(project.projectStatus || 'New Project')}</span>
+            ${(project.saleTypes || []).map(type => `<span class="tag">${escapeHtml(type)}</span>`).join('')}
+            <span class="tag">${escapeHtml(project.salesOfficer || 'No Sales Officer')}</span>
+            <span class="tag">${escapeHtml(project.businessUnit || '')}</span>
+          </div>
+          <div class="sale-grid project-sale-grid">
+            <div>
+              <div class="muted-label">CLIENT</div>
+              <div class="project-grid-value">${escapeHtml(project.companyName || '-')}</div>
+            </div>
+            <div>
+              <div class="muted-label">START DATE</div>
+              <div class="project-grid-value">${escapeHtml(project.startDate || '-')}</div>
+            </div>
+            <div>
+              <div class="muted-label">TARGET COMPLETION</div>
+              <div class="project-grid-value">${escapeHtml(project.targetCompletionDate || '-')}</div>
+            </div>
+            <div>
+              <div class="muted-label">TOTAL ACCOMPLISHMENT</div>
+              <div class="project-grid-value">${escapeHtml(project.totalAccomplishment ? (String(project.totalAccomplishment).includes('%') ? String(project.totalAccomplishment) : `${project.totalAccomplishment}%`) : '-')}</div>
+            </div>
+            <div>
+              <div class="muted-label">AMOUNT</div>
+              <div class="project-grid-value">${escapeHtml(project.amount || '-')}</div>
+            </div>
+            <div>
+              <div class="muted-label">TOTAL EXPENSES</div>
+              <div class="project-grid-value">${escapeHtml(project.expensesAmount || '-')}</div>
+            </div>
+          </div>
+          <div class="sale-actions">
+            <div class="left">
+              <button class="small-btn view-po-btn" data-project-key="${escapeHtml(project.storageKey || '')}">View Purchase Order</button>
+            </div>
+            <div class="right project-actions-right">
+              <button class="action-btn view-project-btn" data-project-key="${escapeHtml(project.storageKey || '')}">View</button>
+              <button class="action-btn edit-project-btn" data-project-key="${escapeHtml(project.storageKey || '')}">Edit</button>
+              <button class="action-btn update-project-status-btn" data-project-key="${escapeHtml(project.storageKey || '')}">Update Status</button>
+              <button class="action-btn update-project-expenses-btn" data-project-key="${escapeHtml(project.storageKey || '')}">Update Expenses</button>
+              <button class="action-btn update-project-billings-btn" data-project-key="${escapeHtml(project.storageKey || '')}">Update Billings</button>
+            </div>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function formatDateValue(value){
+      if(!value){
+        return '';
+      }
+      const date = new Date(value);
+      if(Number.isNaN(date.getTime())){
+        return value;
+      }
+      return date.toLocaleDateString('en-US');
+    }
+
+    function formatDateInputValue(value){
+      if(!value){
+        return '';
+      }
+      if(/^\d{4}-\d{2}-\d{2}$/.test(value)){
+        return value;
+      }
+      const date = new Date(value);
+      if(Number.isNaN(date.getTime())){
+        return '';
+      }
+      return date.toISOString().slice(0, 10);
+    }
+
+    function readFileAsDataUrl(file){
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function getProjectByStorageKey(projectKey){
+      return getProjectCardsData().find(item => item.storageKey === projectKey) || null;
+    }
+
+    function getProjectCardSequence(project){
+      const match = (project.projectId || '').match(/^PRJ(\d{4})-(\d+)$/i);
+      if(match){
+        const year = parseInt(match[1], 10);
+        const sequence = parseInt(match[2], 10);
+        return (year * 10000) + sequence;
+      }
+      return 0;
+    }
+
+    function parseProjectAmount(value){
+      const normalized = String(value || '').replace(/[^0-9.-]/g, '');
+      const parsed = parseFloat(normalized);
+      return Number.isNaN(parsed) ? 0 : parsed;
+    }
+
+    function parseProjectDateValue(project){
+      const candidate = project.dateSubmitted || project.targetCompletionDate || project.startDate;
+      if(!candidate){
+        return 0;
+      }
+      const parsedDate = new Date(candidate);
+      const timestamp = parsedDate.getTime();
+      return Number.isNaN(timestamp) ? 0 : timestamp;
+    }
+
+    function matchesProjectSearchFilter(project){
+      const query = projectSearchQuery.trim().toLowerCase();
+      if(!query){
+        return true;
+      }
+
+      const searchableValues = [
+        project.projectId,
+        project.sourceQuotationRef,
+        project.projectName,
+        project.companyName,
+        project.contactPerson,
+        project.contactNo,
+        project.email,
+        project.salesOfficer,
+        project.amount,
+        project.projectStatus,
+        (project.saleTypes || []).join(' ')
+      ];
+
+      return searchableValues.some(value => String(value || '').toLowerCase().includes(query));
+    }
+
+    function matchesProjectSalesOfficerFilter(project){
+      if(selectedProjectSalesOfficerFilters.size === 0){
+        return true;
+      }
+      return selectedProjectSalesOfficerFilters.has((project.salesOfficer || '').trim());
+    }
+
+    function matchesProjectStatusFilter(project){
+      if(selectedProjectStatusFilters.size === 0){
+        return true;
+      }
+      return selectedProjectStatusFilters.has(project.projectStatus || 'Approved');
+    }
+
+    function sortProjectCards(projectCards){
+      const sorted = [...projectCards].sort((a, b) => {
+        if(projectActiveSortField === 'projectName'){
+          return (a.projectName || '').toLowerCase().localeCompare((b.projectName || '').toLowerCase());
+        }
+        if(projectActiveSortField === 'client'){
+          return (a.companyName || '').toLowerCase().localeCompare((b.companyName || '').toLowerCase());
+        }
+        if(projectActiveSortField === 'contactPerson'){
+          return (a.contactPerson || '').toLowerCase().localeCompare((b.contactPerson || '').toLowerCase());
+        }
+        if(projectActiveSortField === 'amount'){
+          return parseProjectAmount(a.amount) - parseProjectAmount(b.amount);
+        }
+        if(projectActiveSortField === 'date'){
+          return parseProjectDateValue(a) - parseProjectDateValue(b);
+        }
+        return getProjectCardSequence(a) - getProjectCardSequence(b);
+      });
+
+      const direction = projectSortDirections[projectActiveSortField] || 'asc';
+      if(direction === 'desc'){
+        sorted.reverse();
+      }
+      return sorted;
+    }
+
+    function updateProjectFilterLabels(){
+      projectNoFilterBtn.textContent = projectSortDirections.projectNo === 'asc' ? 'Project No \u2191' : 'Project No \u2193';
+      projectNameFilterBtn.textContent = projectSortDirections.projectName === 'asc' ? 'Project Name \u2191' : 'Project Name \u2193';
+      projectClientFilterBtn.textContent = projectSortDirections.client === 'asc' ? 'Client \u2191' : 'Client \u2193';
+      projectContactPersonFilterBtn.textContent = projectSortDirections.contactPerson === 'asc' ? 'Contact Person \u2191' : 'Contact Person \u2193';
+      projectAmountFilterBtn.textContent = projectSortDirections.amount === 'asc' ? 'Amount \u2191' : 'Amount \u2193';
+      projectDateFilterBtn.textContent = projectSortDirections.date === 'asc' ? 'Date \u2191' : 'Date \u2193';
+
+      projectNoFilterBtn.classList.toggle('active', projectActiveSortField === 'projectNo');
+      projectNameFilterBtn.classList.toggle('active', projectActiveSortField === 'projectName');
+      projectClientFilterBtn.classList.toggle('active', projectActiveSortField === 'client');
+      projectContactPersonFilterBtn.classList.toggle('active', projectActiveSortField === 'contactPerson');
+      projectAmountFilterBtn.classList.toggle('active', projectActiveSortField === 'amount');
+      projectDateFilterBtn.classList.toggle('active', projectActiveSortField === 'date');
+    }
+
+    function updateProjectSalesOfficerFilterStyle(){
+      const isActive = selectedProjectSalesOfficerFilters.size > 0;
+      projectSalesOfficerFilterBtn.classList.toggle('active', isActive);
+      projectSalesOfficerFilterBtn.textContent = isActive
+        ? `Sales Officer (${selectedProjectSalesOfficerFilters.size})`
+        : 'Sales Officer';
+    }
+
+    function updateProjectStatusFilterStyle(){
+      const isActive = selectedProjectStatusFilters.size > 0;
+      projectStatusFilterBtn.classList.toggle('active', isActive);
+      projectStatusFilterBtn.textContent = isActive
+        ? `Status (${selectedProjectStatusFilters.size})`
+        : 'Status';
+    }
+
+    function buildProjectRecord(overrides = {}){
+      const purchaseOrderInput = document.getElementById('projectPurchaseOrder');
+      const purchaseOrderFileName = purchaseOrderInput.files && purchaseOrderInput.files[0]
+        ? purchaseOrderInput.files[0].name
+        : (overrides.purchaseOrderFileName || '');
+
+      return {
+        projectId: overrides.projectId || `PRJ-${Date.now()}`,
+        sourceQuotationId: activeProjectSourceQuotation?.sourceQuotationId ?? activeProjectSourceQuotation?.id ?? null,
+        sourceQuotationRef: document.getElementById('projectQuotationRef').value.trim(),
+        projectName: document.getElementById('projectName').value.trim(),
+        businessUnit: document.getElementById('projectBusinessUnit').value.trim(),
+        salesOfficer: document.getElementById('projectSalesOfficer').value.trim(),
+        companyName: document.getElementById('projectCompany').value.trim(),
+        companyAddress: document.getElementById('projectAddress').value.trim(),
+        contactPerson: document.getElementById('projectContactPerson').value.trim(),
+        contactNo: document.getElementById('projectContactNo').value.trim(),
+        email: document.getElementById('projectEmail').value.trim(),
+        dateSubmitted: document.getElementById('projectDateSubmitted').value.trim(),
+        startDate: formatDateValue(document.getElementById('projectStartDate').value),
+        targetCompletionDate: formatDateValue(document.getElementById('projectTargetCompletionDate').value),
+        purchaseOrderFileName,
+        purchaseOrderFileDataUrl: overrides.purchaseOrderFileDataUrl || '',
+        amount: document.getElementById('projectAmount').value.trim(),
+        projectStatus: document.getElementById('projectStatus').value.trim() || 'New Project',
+        saleTypes: overrides.saleTypes || activeProjectSourceQuotation?.saleTypes || [],
+        notes: document.getElementById('projectNotes').value.trim(),
+        revisionCount: overrides.revisionCount || 0,
+        createdAt: overrides.createdAt || new Date().toISOString()
+      };
+    }
+
+    function finalizeQuotationApprovalFromProject(sourceQuotation){
+      if(!sourceQuotation){
+        return false;
+      }
+
+      const sourceQuotationId = sourceQuotation.sourceQuotationId;
+      const sourceRefNo = sourceQuotation.quotationRefNo;
+      if(sourceQuotationId === undefined && !sourceRefNo){
+        return false;
+      }
+
+      let quotations = [];
+      try{
+        quotations = JSON.parse(localStorage.getItem('quotations')) || [];
+      }catch(e){
+        return false;
+      }
+
+      let wasUpdated = false;
+      quotations = quotations.map(item => {
+        const matchesById = sourceQuotationId !== undefined && item.id === sourceQuotationId;
+        const matchesByRef = !matchesById && sourceRefNo && item.quotationRefNo === sourceRefNo;
+        if(matchesById || matchesByRef){
+          wasUpdated = true;
+          return { ...item, status: 'Approved' };
+        }
+        return item;
+      });
+
+      if(wasUpdated){
+        localStorage.setItem('quotations', JSON.stringify(quotations));
+      }
+
+      return wasUpdated;
+    }
+
+    function populateProjectForm(quotation){
+      const submittedDate = quotation.dateSubmitted
+        ? (/^\d{4}-\d{2}-\d{2}$/.test(quotation.dateSubmitted)
+          ? formatDateValue(quotation.dateSubmitted)
+          : quotation.dateSubmitted)
+        : '';
+
+      document.getElementById('projectName').value = quotation.projectName || '';
+      document.getElementById('projectQuotationRef').value = quotation.quotationRefNo || quotation.sourceQuotationRef || '';
+      document.getElementById('projectBusinessUnit').value = quotation.businessUnit || '';
+      document.getElementById('projectSalesOfficer').value = quotation.salesOfficer || '';
+      document.getElementById('projectCompany').value = quotation.companyName || '';
+      document.getElementById('projectAddress').value = quotation.companyAddress || '';
+      document.getElementById('projectContactPerson').value = quotation.contactPerson || '';
+      document.getElementById('projectContactNo').value = quotation.contactNo || '';
+      document.getElementById('projectEmail').value = quotation.email || '';
+      document.getElementById('projectAmount').value = quotation.quotationAmount ? `₱${quotation.quotationAmount}` : (quotation.amount || '');
+      document.getElementById('projectDateSubmitted').value = submittedDate;
+      document.getElementById('projectStartDate').value = formatDateInputValue(quotation.startDate || '');
+      document.getElementById('projectTargetCompletionDate').value = formatDateInputValue(quotation.targetCompletionDate || '');
+      document.getElementById('projectNotes').value = quotation.notes || '';
+      document.getElementById('projectStatus').value = quotation.projectStatus || 'New Project';
+    }
+
+    const projectModal = document.getElementById('projectModal');
+    const createProjectBtn = document.getElementById('createProjectBtn');
+    const projectForm = document.getElementById('projectForm');
+    const projectModalCloseBtns = document.querySelectorAll('.project-modal-close, .project-modal-close-btn');
+    const projectResetBtn = document.getElementById('projectFormResetBtn');
+    const projectVerifyBtn = document.getElementById('projectVerifyBtn');
+    const projectSaveBtn = document.getElementById('projectSaveBtn');
+    const projectAccountEmail = document.getElementById('projectAccountEmail');
+    const projectAccountPassword = document.getElementById('projectAccountPassword');
+    const projectModalTitle = projectModal.querySelector('.modal-header h2');
+    const projectStatusInput = document.getElementById('projectStatus');
+    const projectPurchaseOrderInput = document.getElementById('projectPurchaseOrder');
+    const projectFormInputs = Array.from(projectForm.querySelectorAll('input, textarea'));
+    const projectStatusModal = document.getElementById('projectStatusModal');
+    const projectStatusForm = document.getElementById('projectStatusForm');
+    const projectStatusSelect = document.getElementById('projectStatusSelect');
+    const projectStatusCancelBtn = document.getElementById('projectStatusCancelBtn');
+    const projectStatusModalCloseBtn = document.getElementById('projectStatusModalCloseBtn');
+    const projectStatusEmail = document.getElementById('projectStatusEmail');
+    const projectStatusPassword = document.getElementById('projectStatusPassword');
+    const projectStatusVerifyBtn = document.getElementById('projectStatusVerifyBtn');
+    const projectStatusSaveBtn = document.getElementById('projectStatusSaveBtn');
+    const projectStatusAccomplishment = document.getElementById('projectStatusAccomplishment');
+    const projectFinancialModal = document.getElementById('projectFinancialModal');
+    const projectFinancialForm = document.getElementById('projectFinancialForm');
+    const projectFinancialModalTitle = document.getElementById('projectFinancialModalTitle');
+    const projectFinancialAmountLabel = document.getElementById('projectFinancialAmountLabel');
+    const projectFinancialAmount = document.getElementById('projectFinancialAmount');
+    const projectFinancialEmail = document.getElementById('projectFinancialEmail');
+    const projectFinancialPassword = document.getElementById('projectFinancialPassword');
+    const projectFinancialVerifyBtn = document.getElementById('projectFinancialVerifyBtn');
+    const projectFinancialSaveBtn = document.getElementById('projectFinancialSaveBtn');
+    const projectFinancialCancelBtn = document.getElementById('projectFinancialCancelBtn');
+    const projectFinancialModalCloseBtn = document.getElementById('projectFinancialModalCloseBtn');
+    const projectSearchInput = document.getElementById('projectSearchInput');
+    const projectNoFilterBtn = document.getElementById('projectNoFilterBtn');
+    const projectNameFilterBtn = document.getElementById('projectNameFilterBtn');
+    const projectClientFilterBtn = document.getElementById('projectClientFilterBtn');
+    const projectContactPersonFilterBtn = document.getElementById('projectContactPersonFilterBtn');
+    const projectAmountFilterBtn = document.getElementById('projectAmountFilterBtn');
+    const projectDateFilterBtn = document.getElementById('projectDateFilterBtn');
+    const projectSalesOfficerFilterDropdown = document.getElementById('projectSalesOfficerFilterDropdown');
+    const projectSalesOfficerFilterBtn = document.getElementById('projectSalesOfficerFilterBtn');
+    const projectSalesOfficerFilterMenu = document.getElementById('projectSalesOfficerFilterMenu');
+    const projectSalesOfficerFilterChecks = Array.from(projectSalesOfficerFilterMenu.querySelectorAll('input[type="checkbox"]'));
+    const projectStatusFilterDropdown = document.getElementById('projectStatusFilterDropdown');
+    const projectStatusFilterBtn = document.getElementById('projectStatusFilterBtn');
+    const projectStatusFilterMenu = document.getElementById('projectStatusFilterMenu');
+    const projectStatusFilterChecks = Array.from(projectStatusFilterMenu.querySelectorAll('input[type="checkbox"]'));
+    let activeProjectSourceQuotation = null;
+    let activeProjectCardKey = null;
+    let activeProjectViewMode = 'create';
+    let projectAccountVerified = false;
+    let projectStatusAccountVerified = false;
+    let projectFinancialAccountVerified = false;
+    let statusTargetProjectKey = null;
+    let financialTargetProjectKey = null;
+    let financialTargetField = null;
+    let projectSearchQuery = '';
+    let projectActiveSortField = 'projectNo';
+    const projectSortDirections = {
+      projectNo: 'asc',
+      projectName: 'asc',
+      client: 'asc',
+      contactPerson: 'asc',
+      amount: 'asc',
+      date: 'asc'
+    };
+    const selectedProjectSalesOfficerFilters = new Set();
+    const selectedProjectStatusFilters = new Set();
+
+    function clearProjectFormValues(){
+      projectForm.reset();
+      projectStatusInput.value = 'New Project';
+      document.getElementById('projectQuotationRef').value = '';
+      document.getElementById('projectBusinessUnit').value = '';
+      document.getElementById('projectSalesOfficer').value = '';
+    }
+
+    function setProjectFormReadOnly(isReadOnly){
+      projectFormInputs.forEach(input => {
+        if(['projectQuotationRef','projectBusinessUnit','projectSalesOfficer','projectAmount','projectDateSubmitted','projectStatus'].includes(input.id)){
+          input.readOnly = true;
+          return;
+        }
+
+        if(input.type === 'file'){
+          input.disabled = isReadOnly;
+          return;
+        }
+
+        input.readOnly = isReadOnly;
+      });
+
+      projectVerifyBtn.style.display = isReadOnly ? 'none' : 'inline-flex';
+      projectAccountEmail.disabled = isReadOnly;
+      projectAccountPassword.disabled = isReadOnly;
+      projectSaveBtn.style.display = isReadOnly ? 'none' : 'inline-flex';
+      projectResetBtn.style.display = isReadOnly ? 'none' : 'inline-flex';
+    }
+
+    function prepareProjectForm(quotation, mode = 'create'){
+      activeProjectViewMode = mode;
+      clearProjectFormValues();
+      resetProjectAccountVerificationState();
+      if(quotation){
+        populateProjectForm(quotation);
+      }
+      projectModalTitle.textContent = mode === 'view'
+        ? 'Project Details'
+        : (mode === 'edit' ? 'Edit Project' : (mode === 'revision' ? 'Add Project Revision' : 'Project Form'));
+      setProjectFormReadOnly(mode === 'view');
+    }
+
+    function openProjectFormModal(quotation, mode = 'create'){
+      prepareProjectForm(quotation || activeProjectSourceQuotation, mode);
+      projectModal.style.display = 'flex';
+    }
+
+    function closeProjectFormModal(){
+      projectModal.style.display = 'none';
+    }
+
+    function openProjectStatusModal(project){
+      statusTargetProjectKey = getProjectStorageKey(project);
+      const statusValue = PROJECT_STATUS_OPTIONS.includes(project.projectStatus)
+        ? project.projectStatus
+        : 'New Project';
+      projectStatusForm.reset();
+      resetProjectStatusVerificationState();
+      projectStatusSelect.value = statusValue;
+      projectStatusAccomplishment.value = project.totalAccomplishment || '';
+      syncAccomplishmentWithStatus();
+      projectStatusModal.style.display = 'flex';
+    }
+
+    function closeProjectStatusModal(){
+      projectStatusModal.style.display = 'none';
+      resetProjectStatusVerificationState();
+      statusTargetProjectKey = null;
+    }
+
+    function openProjectFinancialModal(project, type){
+      financialTargetProjectKey = getProjectStorageKey(project);
+      financialTargetField = type === 'billings' ? 'billingsAmount' : 'expensesAmount';
+
+      const isBillings = financialTargetField === 'billingsAmount';
+      projectFinancialModalTitle.textContent = isBillings ? 'Update Billings' : 'Update Expenses';
+      projectFinancialAmountLabel.textContent = isBillings
+        ? 'Billings Amount *'
+        : 'Expenses Amount *';
+      resetProjectFinancialVerificationState();
+      projectFinancialAmount.value = String(project[financialTargetField] || '').replace(/^₱/, '');
+      projectFinancialModal.style.display = 'flex';
+    }
+
+    function openBillingPage(project){
+      try{
+        localStorage.setItem('billing_form_source_project', JSON.stringify(project));
+      }catch(e){
+        alert('Unable to open billing form. Please try again.');
+        return;
+      }
+      window.location.href = 'billing.html';
+    }
+
+    function closeProjectFinancialModal(){
+      projectFinancialModal.style.display = 'none';
+      financialTargetProjectKey = null;
+      financialTargetField = null;
+      projectFinancialForm.reset();
+      resetProjectFinancialVerificationState();
+    }
+
+    function resetProjectFinancialVerificationState(){
+      projectFinancialAccountVerified = false;
+      projectFinancialVerifyBtn.textContent = 'Verify account';
+      projectFinancialVerifyBtn.style.backgroundColor = '';
+      projectFinancialVerifyBtn.style.color = '';
+      projectFinancialVerifyBtn.disabled = false;
+      projectFinancialAmount.disabled = true;
+      projectFinancialSaveBtn.disabled = true;
+      projectFinancialSaveBtn.style.opacity = '0.5';
+      projectFinancialSaveBtn.style.cursor = 'not-allowed';
+    }
+
+    function resetProjectStatusVerificationState(){
+      projectStatusAccountVerified = false;
+      projectStatusVerifyBtn.textContent = 'Verify account';
+      projectStatusVerifyBtn.style.backgroundColor = '';
+      projectStatusVerifyBtn.style.color = '';
+      projectStatusVerifyBtn.disabled = false;
+      projectStatusSelect.disabled = true;
+      projectStatusAccomplishment.disabled = true;
+      projectStatusSaveBtn.disabled = true;
+      projectStatusSaveBtn.style.opacity = '0.5';
+      projectStatusSaveBtn.style.cursor = 'not-allowed';
+    }
+
+    function syncAccomplishmentWithStatus(){
+      const isCompleted = projectStatusSelect.value === 'Completed';
+      if(isCompleted){
+        projectStatusAccomplishment.value = '100.0000';
+      }
+
+      // Field remains locked until account is verified.
+      if(!projectStatusAccountVerified){
+        projectStatusAccomplishment.disabled = true;
+        return;
+      }
+
+      projectStatusAccomplishment.disabled = isCompleted;
+    }
+
+    function normalizeAccomplishmentValue(value){
+      const trimmed = String(value || '').trim();
+      if(!trimmed){
+        return '';
+      }
+
+      const numeric = Number(trimmed);
+      if(Number.isNaN(numeric) || numeric < 0 || numeric > 100){
+        return null;
+      }
+
+      return numeric.toFixed(4);
+    }
+
+    function resetProjectAccountVerificationState(){
+      projectAccountVerified = false;
+      projectVerifyBtn.textContent = 'Verify account';
+      projectVerifyBtn.style.backgroundColor = '';
+      projectVerifyBtn.style.color = '';
+      projectVerifyBtn.disabled = false;
+      projectSaveBtn.disabled = true;
+      projectSaveBtn.style.opacity = '0.5';
+      projectSaveBtn.style.cursor = 'not-allowed';
+    }
+
+    resetProjectAccountVerificationState();
+
+    projectVerifyBtn.addEventListener('click', function(e){
+      e.preventDefault();
+      const email = projectAccountEmail.value.trim();
+      const password = projectAccountPassword.value.trim();
+
+      if(email === PORTAL_EMAIL && password === PORTAL_PASSWORD){
+        projectAccountVerified = true;
+        projectVerifyBtn.textContent = '\u2713 Account Verified';
+        projectVerifyBtn.style.backgroundColor = '#10b981';
+        projectVerifyBtn.style.color = '#ffffff';
+        projectVerifyBtn.disabled = true;
+        projectSaveBtn.disabled = false;
+        projectSaveBtn.style.opacity = '1';
+        projectSaveBtn.style.cursor = 'pointer';
+        setNotice('Account verified. You can now save the project form.', 'success');
+        return;
+      }
+
+      alert('Invalid credentials. Please try again.');
+    });
+
+    function handleProjectSort(field){
+      if(projectActiveSortField === field){
+        projectSortDirections[field] = projectSortDirections[field] === 'asc' ? 'desc' : 'asc';
+      } else {
+        projectActiveSortField = field;
+      }
+      updateProjectFilterLabels();
+      renderProjectCards();
+    }
+
+    projectNoFilterBtn.addEventListener('click', function(){
+      handleProjectSort('projectNo');
+    });
+
+    projectNameFilterBtn.addEventListener('click', function(){
+      handleProjectSort('projectName');
+    });
+
+    projectClientFilterBtn.addEventListener('click', function(){
+      handleProjectSort('client');
+    });
+
+    projectContactPersonFilterBtn.addEventListener('click', function(){
+      handleProjectSort('contactPerson');
+    });
+
+    projectAmountFilterBtn.addEventListener('click', function(){
+      handleProjectSort('amount');
+    });
+
+    projectDateFilterBtn.addEventListener('click', function(){
+      handleProjectSort('date');
+    });
+
+    projectSearchInput.addEventListener('input', function(){
+      projectSearchQuery = this.value;
+      renderProjectCards();
+    });
+
+    projectSalesOfficerFilterBtn.addEventListener('click', function(){
+      const isOpen = projectSalesOfficerFilterMenu.classList.toggle('open');
+      projectSalesOfficerFilterBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    projectStatusFilterBtn.addEventListener('click', function(){
+      const isOpen = projectStatusFilterMenu.classList.toggle('open');
+      projectStatusFilterBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    projectSalesOfficerFilterChecks.forEach(check => {
+      check.addEventListener('change', function(){
+        if(this.checked){
+          selectedProjectSalesOfficerFilters.add(this.value);
+        } else {
+          selectedProjectSalesOfficerFilters.delete(this.value);
+        }
+        updateProjectSalesOfficerFilterStyle();
+        renderProjectCards();
+      });
+    });
+
+    projectStatusFilterChecks.forEach(check => {
+      check.addEventListener('change', function(){
+        if(this.checked){
+          selectedProjectStatusFilters.add(this.value);
+        } else {
+          selectedProjectStatusFilters.delete(this.value);
+        }
+        updateProjectStatusFilterStyle();
+        renderProjectCards();
+      });
+    });
+
+    document.addEventListener('click', function(e){
+      if(!projectSalesOfficerFilterDropdown.contains(e.target)){
+        projectSalesOfficerFilterMenu.classList.remove('open');
+        projectSalesOfficerFilterBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      if(!projectStatusFilterDropdown.contains(e.target)){
+        projectStatusFilterMenu.classList.remove('open');
+        projectStatusFilterBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    const sourceQuotation = getStoredApprovedQuotation();
+    activeProjectSourceQuotation = sourceQuotation || null;
+    if(activeProjectSourceQuotation){
+      if(activeProjectSourceQuotation.pendingApproval){
+        setNotice('Loaded quotation data. Save this project form to finalize quotation approval.', 'info');
+        openProjectFormModal(activeProjectSourceQuotation);
+      } else {
+        setNotice('', '');
+      }
+    } else {
+      setNotice('Open this page from an approved quotation to auto-fill the project form.', 'info');
+    }
+
+    createProjectBtn.addEventListener('click', function(){
+      activeProjectCardKey = null;
+      openProjectFormModal(activeProjectSourceQuotation, 'create');
+    });
+
+    projectModalCloseBtns.forEach(button => {
+      button.addEventListener('click', function(){
+        closeProjectFormModal();
+      });
+    });
+
+    projectModal.addEventListener('click', function(e){
+      if(e.target === projectModal){
+        closeProjectFormModal();
+      }
+    });
+
+    projectResetBtn.addEventListener('click', function(){
+      const currentProject = activeProjectCardKey ? getProjectByStorageKey(activeProjectCardKey) : activeProjectSourceQuotation;
+      prepareProjectForm(currentProject, activeProjectViewMode);
+      setNotice('Form cleared.', 'info');
+    });
+
+    projectForm.addEventListener('submit', async function(e){
+      e.preventDefault();
+
+      if(!projectAccountVerified){
+        alert('Please verify your account first.');
+        return;
+      }
+
+      const existingProject = activeProjectCardKey ? getStoredProjects().find(item => getProjectStorageKey(item) === activeProjectCardKey) : null;
+      let purchaseOrderFileDataUrl = existingProject?.purchaseOrderFileDataUrl || '';
+      if(projectPurchaseOrderInput.files && projectPurchaseOrderInput.files[0]){
+        purchaseOrderFileDataUrl = await readFileAsDataUrl(projectPurchaseOrderInput.files[0]);
+      }
+
+      const finalized = finalizeQuotationApprovalFromProject(activeProjectSourceQuotation);
+      const revisionCount = activeProjectViewMode === 'revision'
+        ? ((existingProject?.revisionCount || 0) + 1)
+        : (existingProject?.revisionCount || 0);
+      const projectRecord = buildProjectRecord({
+        projectId: existingProject?.projectId,
+        createdAt: existingProject?.createdAt,
+        purchaseOrderFileDataUrl,
+        purchaseOrderFileName: existingProject?.purchaseOrderFileName || '',
+        saleTypes: existingProject?.saleTypes || activeProjectSourceQuotation?.saleTypes || [],
+        revisionCount
+      });
+      if(activeProjectViewMode === 'revision'){
+        projectRecord.projectStatus = 'Revised';
+      }
+      upsertProjectRecord(projectRecord);
+      activeProjectCardKey = getProjectStorageKey(projectRecord);
+      renderProjectCards();
+
+      if(activeProjectSourceQuotation && activeProjectSourceQuotation.pendingApproval && !finalized){
+        setNotice('Project saved, but quotation approval could not be finalized. Please check quotation records.', 'info');
+      } else {
+        setNotice('Project form saved. Quotation status is now Approved and a project card has been created.', 'success');
+      }
+
+      closeProjectFormModal();
+      activeProjectSourceQuotation = null;
+      try{ localStorage.removeItem('approved_quotation_for_project_form'); }catch(err){}
+    });
+
+    document.getElementById('projectCardsList').addEventListener('click', function(e){
+      const button = e.target.closest('button[data-project-key]');
+      if(!button){
+        return;
+      }
+
+      const projectKey = button.getAttribute('data-project-key');
+      const project = getProjectByStorageKey(projectKey);
+      if(!project){
+        alert('Project record not found.');
+        return;
+      }
+
+      activeProjectCardKey = projectKey;
+      activeProjectSourceQuotation = {
+        id: project.sourceQuotationId,
+        sourceQuotationId: project.sourceQuotationId,
+        quotationRefNo: project.sourceQuotationRef,
+        projectName: project.projectName,
+        businessUnit: project.businessUnit,
+        salesOfficer: project.salesOfficer,
+        companyName: project.companyName,
+        companyAddress: project.companyAddress,
+        contactPerson: project.contactPerson,
+        contactNo: project.contactNo,
+        email: project.email,
+        dateSubmitted: project.dateSubmitted,
+        saleTypes: project.saleTypes || [],
+        notes: project.notes,
+        quotationAmount: (project.amount || '').replace(/^₱/, '')
+      };
+
+      if(button.classList.contains('view-po-btn')){
+        if(!project.purchaseOrderFileDataUrl){
+          alert('No purchase order uploaded for this project yet.');
+          return;
+        }
+        window.open(project.purchaseOrderFileDataUrl, '_blank');
+        return;
+      }
+
+      if(button.classList.contains('view-project-btn')){
+        openProjectFormModal(project, 'view');
+        return;
+      }
+
+      if(button.classList.contains('edit-project-btn')){
+        openProjectFormModal(project, 'edit');
+        return;
+      }
+
+      if(button.classList.contains('update-project-status-btn')){
+        openProjectStatusModal(project);
+        return;
+      }
+
+      if(button.classList.contains('update-project-expenses-btn')){
+        openProjectFinancialModal(project, 'expenses');
+        return;
+      }
+
+      if(button.classList.contains('update-project-billings-btn')){
+        openBillingPage(project);
+        return;
+      }
+
+    });
+
+    projectStatusForm.addEventListener('submit', function(e){
+      e.preventDefault();
+
+      if(!projectStatusAccountVerified){
+        alert('Please verify your account first.');
+        return;
+      }
+
+      if(!statusTargetProjectKey){
+        return;
+      }
+
+      const targetProject = getProjectByStorageKey(statusTargetProjectKey);
+      if(!targetProject){
+        alert('Project record not found.');
+        closeProjectStatusModal();
+        return;
+      }
+
+      const selectedStatus = projectStatusSelect.value;
+      if(!PROJECT_STATUS_OPTIONS.includes(selectedStatus)){
+        alert('Invalid project status selected.');
+        return;
+      }
+
+      const accomplishmentSource = selectedStatus === 'Completed'
+        ? '100.0000'
+        : projectStatusAccomplishment.value;
+      const normalizedAccomplishment = normalizeAccomplishmentValue(accomplishmentSource);
+      if(normalizedAccomplishment === null){
+        alert('Total Accomplishment must be a percentage between 0 and 100 in 0.0000 format.');
+        return;
+      }
+
+      upsertProjectRecord({
+        ...targetProject,
+        projectStatus: selectedStatus,
+        totalAccomplishment: normalizedAccomplishment
+      });
+      renderProjectCards();
+      setNotice(`Project status updated to ${selectedStatus}.`, 'success');
+      closeProjectStatusModal();
+    });
+
+    projectStatusVerifyBtn.addEventListener('click', function(e){
+      e.preventDefault();
+      const email = projectStatusEmail.value.trim();
+      const password = projectStatusPassword.value.trim();
+
+      if(email === PORTAL_EMAIL && password === PORTAL_PASSWORD){
+        projectStatusAccountVerified = true;
+        projectStatusVerifyBtn.textContent = '\u2713 Account Verified';
+        projectStatusVerifyBtn.style.backgroundColor = '#10b981';
+        projectStatusVerifyBtn.style.color = '#ffffff';
+        projectStatusVerifyBtn.disabled = true;
+        projectStatusSelect.disabled = false;
+        syncAccomplishmentWithStatus();
+        projectStatusSaveBtn.disabled = false;
+        projectStatusSaveBtn.style.opacity = '1';
+        projectStatusSaveBtn.style.cursor = 'pointer';
+        return;
+      }
+
+      alert('Invalid credentials. Please try again.');
+    });
+
+    projectStatusAccomplishment.addEventListener('blur', function(){
+      const normalized = normalizeAccomplishmentValue(this.value);
+      if(normalized !== null){
+        this.value = normalized;
+      }
+    });
+
+    projectStatusSelect.addEventListener('change', function(){
+      syncAccomplishmentWithStatus();
+    });
+
+    projectStatusCancelBtn.addEventListener('click', function(){
+      closeProjectStatusModal();
+    });
+
+    projectStatusModalCloseBtn.addEventListener('click', function(){
+      closeProjectStatusModal();
+    });
+
+    projectStatusModal.addEventListener('click', function(e){
+      if(e.target === projectStatusModal){
+        closeProjectStatusModal();
+      }
+    });
+
+    projectFinancialForm.addEventListener('submit', function(e){
+      e.preventDefault();
+
+      if(!projectFinancialAccountVerified){
+        alert('Please verify your account first.');
+        return;
+      }
+
+      if(!financialTargetProjectKey || !financialTargetField){
+        return;
+      }
+
+      const targetProject = getProjectByStorageKey(financialTargetProjectKey);
+      if(!targetProject){
+        alert('Project record not found.');
+        closeProjectFinancialModal();
+        return;
+      }
+
+      const rawAmount = projectFinancialAmount.value.trim();
+      if(!/^\d+(\.\d{1,2})?$/.test(rawAmount)){
+        alert('Please enter a valid amount.');
+        return;
+      }
+
+      const formattedAmount = `₱${Number(rawAmount).toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
+      upsertProjectRecord({ ...targetProject, [financialTargetField]: formattedAmount });
+      renderProjectCards();
+      setNotice(`${financialTargetField === 'billingsAmount' ? 'Billings' : 'Expenses'} updated to ${formattedAmount}.`, 'success');
+      closeProjectFinancialModal();
+    });
+
+    projectFinancialVerifyBtn.addEventListener('click', function(e){
+      e.preventDefault();
+      const email = projectFinancialEmail.value.trim();
+      const password = projectFinancialPassword.value.trim();
+
+      if(email === PORTAL_EMAIL && password === PORTAL_PASSWORD){
+        projectFinancialAccountVerified = true;
+        projectFinancialVerifyBtn.textContent = '\u2713 Account Verified';
+        projectFinancialVerifyBtn.style.backgroundColor = '#10b981';
+        projectFinancialVerifyBtn.style.color = '#ffffff';
+        projectFinancialVerifyBtn.disabled = true;
+        projectFinancialAmount.disabled = false;
+        projectFinancialSaveBtn.disabled = false;
+        projectFinancialSaveBtn.style.opacity = '1';
+        projectFinancialSaveBtn.style.cursor = 'pointer';
+        return;
+      }
+
+      alert('Invalid credentials. Please try again.');
+    });
+
+    projectFinancialCancelBtn.addEventListener('click', function(){
+      closeProjectFinancialModal();
+    });
+
+    projectFinancialModalCloseBtn.addEventListener('click', function(){
+      closeProjectFinancialModal();
+    });
+
+    projectFinancialModal.addEventListener('click', function(e){
+      if(e.target === projectFinancialModal){
+        closeProjectFinancialModal();
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', function(){
+      try{ localStorage.removeItem('demo_logged_in'); }catch(e){}
+      window.location.href = 'index.html';
+    });
+
+    updateProjectFilterLabels();
+    updateProjectSalesOfficerFilterStyle();
+    updateProjectStatusFilterStyle();
+    renderProjectCards();
+  </script>
+</body>
+</html>

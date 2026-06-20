@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Billing — ATMOS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="dashboard-page">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="logo.svg" alt="ATMOS logo" width="40" height="40">
+        <div>
+          <div class="sidebar-title">ATMOS CLIMATE INDUSTRIES</div>
+          <div class="sidebar-subtitle">Project Portal</div>
+        </div>
+      </div>
+      <nav class="sidebar-menu">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="quotation.html">Quotation</a>
+        <a href="projects.html">Projects</a>
+        <a class="active" href="billing.html">Billing</a>
+        <a href="#">Sales</a>
+        <a href="#">Calendar</a>
+        <a href="#">Map</a>
+        <a href="#">Directory</a>
+        <a href="#">Activity Logs</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">Signed in as</div>
+        <div class="sidebar-user-name">Seismo Philippines</div>
+        <button id="logoutBtn" class="logout-btn">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1>Billing Form</h1>
+          <p>Record billing details for the selected project.</p>
+        </div>
+        <div class="header-actions">
+          <a href="projects.html" class="create-quote-btn" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center;">Back to Projects</a>
+        </div>
+      </div>
+
+      <div id="billingNotice" class="project-source-notice"></div>
+
+      <section class="project-list-wrap">
+        <div class="billing-page-card project-form-card">
+          <div class="modal-header">
+            <h2>Billing Details</h2>
+          </div>
+
+          <form id="billingForm" class="quotation-form project-quotation-form">
+            <p class="form-intro">Review the project details below, verify your account, then save the billing record.</p>
+
+            <div class="form-section">
+              <div class="form-label">Project reference</div>
+              <div class="form-hint">This section mirrors the selected project information.</div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Project No</label>
+                  <input id="billingProjectId" type="text" readonly>
+                </div>
+                <div class="form-group">
+                  <label>Quotation Ref No</label>
+                  <input id="billingQuotationRef" type="text" readonly>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Project Name</label>
+                  <input id="billingProjectName" type="text" readonly>
+                </div>
+                <div class="form-group">
+                  <label>Business Unit</label>
+                  <input id="billingBusinessUnit" type="text" readonly>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <div class="form-label">Project details</div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Company Name</label>
+                  <input id="billingCompanyName" type="text" readonly>
+                </div>
+                <div class="form-group">
+                  <label>Company Address</label>
+                  <input id="billingCompanyAddress" type="text" readonly>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Sales Officer</label>
+                  <input id="billingSalesOfficer" type="text" readonly>
+                </div>
+                <div class="form-group">
+                  <label>Contact Person</label>
+                  <input id="billingContactPerson" type="text" readonly>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Contact No</label>
+                  <input id="billingContactNo" type="text" readonly>
+                </div>
+                <div class="form-group">
+                  <label>Email</label>
+                  <input id="billingEmail" type="text" readonly>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Start Date</label>
+                  <input id="billingStartDate" type="text" readonly>
+                </div>
+                <div class="form-group">
+                  <label>Target Completion Date</label>
+                  <input id="billingTargetCompletionDate" type="text" readonly>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Project Status</label>
+                  <input id="billingProjectStatus" type="text" readonly>
+                </div>
+                <div class="form-group">
+                  <label>Total Accomplishment</label>
+                  <input id="billingTotalAccomplishment" type="text" readonly>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <div class="form-label">Billing entry</div>
+              <div class="form-hint">Enter the amount to bill and choose the billing type.</div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Billing Type <span class="required">*</span></label>
+                  <select id="billingType" required disabled>
+                    <option value="">Select billing type</option>
+                    <option value="Downpayment">Downpayment</option>
+                    <option value="Progress Billing">Progress Billing</option>
+                    <option value="Retention">Retention</option>
+                    <option value="Full Payment">Full Payment</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Billable Amount <span class="required">*</span></label>
+                  <input id="billingAmount" type="text" inputmode="decimal" placeholder="0.00" required disabled>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <div class="form-label">Your portal account <span class="required">*</span></div>
+              <div class="form-hint">Verify your account before saving the billing form.</div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Email <span class="required">*</span></label>
+                  <input id="billingEmail" type="email" placeholder="name@company.com" required>
+                </div>
+                <div class="form-group">
+                  <label>Password <span class="required">*</span></label>
+                  <input id="billingPassword" type="password" placeholder="••••••••" required>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button id="billingVerifyBtn" type="button" class="verify-btn">Verify account</button>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button id="billingCancelBtn" type="button" class="btn-secondary">Cancel</button>
+              <button id="billingSaveBtn" type="submit" class="btn-primary" disabled>Save Billing</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const PORTAL_EMAIL = 'SeismoPhilippines@gmail.com';
+    const PORTAL_PASSWORD = 'SeismoPhilippines2026';
+
+    const billingNotice = document.getElementById('billingNotice');
+    const billingForm = document.getElementById('billingForm');
+    const billingProjectId = document.getElementById('billingProjectId');
+    const billingQuotationRef = document.getElementById('billingQuotationRef');
+    const billingProjectName = document.getElementById('billingProjectName');
+    const billingBusinessUnit = document.getElementById('billingBusinessUnit');
+    const billingCompanyName = document.getElementById('billingCompanyName');
+    const billingCompanyAddress = document.getElementById('billingCompanyAddress');
+    const billingSalesOfficer = document.getElementById('billingSalesOfficer');
+    const billingContactPerson = document.getElementById('billingContactPerson');
+    const billingContactNo = document.getElementById('billingContactNo');
+    const billingEmail = document.getElementById('billingEmail');
+    const billingStartDate = document.getElementById('billingStartDate');
+    const billingTargetCompletionDate = document.getElementById('billingTargetCompletionDate');
+    const billingProjectStatus = document.getElementById('billingProjectStatus');
+    const billingTotalAccomplishment = document.getElementById('billingTotalAccomplishment');
+    const billingType = document.getElementById('billingType');
+    const billingAmount = document.getElementById('billingAmount');
+    const billingPassword = document.getElementById('billingPassword');
+    const billingVerifyBtn = document.getElementById('billingVerifyBtn');
+    const billingCancelBtn = document.getElementById('billingCancelBtn');
+    const billingSaveBtn = document.getElementById('billingSaveBtn');
+
+    let activeBillingProject = null;
+    let billingAccountVerified = false;
+
+    function setNotice(message, type = 'info'){
+      billingNotice.textContent = message || '';
+      billingNotice.classList.remove('success', 'error', 'info');
+      if(!message){
+        billingNotice.style.display = 'none';
+        return;
+      }
+      billingNotice.style.display = 'block';
+      billingNotice.classList.add(type === 'success' ? 'success' : type === 'error' ? 'error' : 'info');
+    }
+
+    function getBillingSourceProject(){
+      try{
+        const raw = localStorage.getItem('billing_form_source_project');
+        return raw ? JSON.parse(raw) : null;
+      }catch(e){
+        return null;
+      }
+    }
+
+    function formatValue(value){
+      return value ? String(value) : '-';
+    }
+
+    function parseMoney(value){
+      const numeric = Number(String(value || '').replace(/[^\d.-]/g, ''));
+      return Number.isFinite(numeric) ? numeric : 0;
+    }
+
+    function formatCurrency(value){
+      return `₱${Number(value || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+
+    function formatBillingId(dateValue, sequence){
+      const year = new Date(dateValue || Date.now()).getFullYear();
+      return `BIL${year}-${String(sequence).padStart(3, '0')}`;
+    }
+
+    function getStoredBillings(){
+      try{
+        return JSON.parse(localStorage.getItem('billings')) || [];
+      }catch(e){
+        return [];
+      }
+    }
+
+    function saveStoredBillings(billings){
+      localStorage.setItem('billings', JSON.stringify(billings));
+    }
+
+    function upsertBillingRecord(billingRecord){
+      const billings = getStoredBillings();
+      const storageKey = billingRecord.storageKey || `${billingRecord.projectStorageKey || billingRecord.projectId || 'billing'}:${billingRecord.createdAt}`;
+      const record = { ...billingRecord, storageKey };
+      const existingIndex = billings.findIndex(item => item.storageKey === storageKey);
+      if(existingIndex >= 0){
+        billings[existingIndex] = { ...billings[existingIndex], ...record };
+      } else {
+        billings.unshift(record);
+      }
+      saveStoredBillings(billings);
+      return record;
+    }
+
+    function updateProjectBillingRecord(project, billingRecord){
+      if(!project){
+        return;
+      }
+
+      const projects = JSON.parse(localStorage.getItem('projects')) || [];
+      const storageKey = project.storageKey || `quotation:${project.sourceQuotationId || project.sourceQuotationRef || project.projectId}`;
+      const projectIndex = projects.findIndex(item => (item.storageKey || '') === storageKey || (item.projectId && item.projectId === project.projectId));
+      const updatedProject = {
+        ...project,
+        billingsAmount: formatCurrency(parseMoney(billingRecord.billableAmount)),
+        latestBillingType: billingRecord.billingType,
+        latestBillingId: billingRecord.billingId,
+        updatedAt: new Date().toISOString()
+      };
+
+      if(projectIndex >= 0){
+        projects[projectIndex] = { ...projects[projectIndex], ...updatedProject };
+      } else {
+        projects.unshift({ ...updatedProject, storageKey });
+      }
+
+      localStorage.setItem('projects', JSON.stringify(projects));
+    }
+
+    function resetBillingVerificationState(){
+      billingAccountVerified = false;
+      billingVerifyBtn.textContent = 'Verify account';
+      billingVerifyBtn.style.backgroundColor = '';
+      billingVerifyBtn.style.color = '';
+      billingVerifyBtn.disabled = false;
+      billingType.disabled = true;
+      billingAmount.disabled = true;
+      billingSaveBtn.disabled = true;
+      billingSaveBtn.style.opacity = '0.5';
+      billingSaveBtn.style.cursor = 'not-allowed';
+    }
+
+    function populateBillingForm(project){
+      billingProjectId.value = formatValue(project.projectId || '');
+      billingQuotationRef.value = formatValue(project.sourceQuotationRef || '');
+      billingProjectName.value = formatValue(project.projectName || '');
+      billingBusinessUnit.value = formatValue(project.businessUnit || '');
+      billingCompanyName.value = formatValue(project.companyName || '');
+      billingCompanyAddress.value = formatValue(project.companyAddress || '');
+      billingSalesOfficer.value = formatValue(project.salesOfficer || '');
+      billingContactPerson.value = formatValue(project.contactPerson || '');
+      billingContactNo.value = formatValue(project.contactNo || '');
+      billingEmail.value = formatValue(project.email || '');
+      billingStartDate.value = formatValue(project.startDate || '');
+      billingTargetCompletionDate.value = formatValue(project.targetCompletionDate || '');
+      billingProjectStatus.value = formatValue(project.projectStatus || '');
+      billingTotalAccomplishment.value = project.totalAccomplishment ? `${project.totalAccomplishment}%` : '-';
+
+      const existingAmount = project.billingsAmount || '';
+      billingAmount.value = String(existingAmount).replace(/^₱/, '').replace(/,/g, '');
+    }
+
+    function loadBillingProject(){
+      activeBillingProject = getBillingSourceProject();
+      if(!activeBillingProject){
+        setNotice('Open this page from a project to record a billing entry.', 'error');
+        billingForm.querySelectorAll('input, select, button').forEach(element => {
+          if(element.id !== 'logoutBtn'){
+            element.disabled = true;
+          }
+        });
+        billingCancelBtn.disabled = false;
+        billingCancelBtn.addEventListener('click', function(){
+          window.location.href = 'projects.html';
+        });
+        return;
+      }
+
+      setNotice('Project loaded. Verify your account to enable billing fields.', 'info');
+      populateBillingForm(activeBillingProject);
+    }
+
+    billingVerifyBtn.addEventListener('click', function(e){
+      e.preventDefault();
+      const email = billingEmail.value.trim();
+      const password = billingPassword.value.trim();
+
+      if(email === PORTAL_EMAIL && password === PORTAL_PASSWORD){
+        billingAccountVerified = true;
+        billingVerifyBtn.textContent = '\u2713 Account Verified';
+        billingVerifyBtn.style.backgroundColor = '#10b981';
+        billingVerifyBtn.style.color = '#ffffff';
+        billingVerifyBtn.disabled = true;
+        billingType.disabled = false;
+        billingAmount.disabled = false;
+        billingSaveBtn.disabled = false;
+        billingSaveBtn.style.opacity = '1';
+        billingSaveBtn.style.cursor = 'pointer';
+        setNotice('Account verified. You can now save the billing form.', 'success');
+        return;
+      }
+
+      alert('Invalid credentials. Please try again.');
+    });
+
+    billingAmount.addEventListener('blur', function(){
+      const cleaned = String(this.value || '').replace(/,/g, '').trim();
+      if(!cleaned){
+        return;
+      }
+      const numeric = Number(cleaned);
+      if(Number.isFinite(numeric) && numeric >= 0){
+        this.value = numeric.toFixed(2);
+      }
+    });
+
+    billingForm.addEventListener('submit', function(e){
+      e.preventDefault();
+
+      if(!billingAccountVerified){
+        alert('Please verify your account first.');
+        return;
+      }
+
+      if(!activeBillingProject){
+        alert('No project loaded for billing.');
+        return;
+      }
+
+      const billableAmountValue = billingAmount.value.trim();
+      if(!/^\d+(\.\d{1,2})?$/.test(billableAmountValue)){
+        alert('Please enter a valid billable amount.');
+        return;
+      }
+
+      if(!billingType.value){
+        alert('Please select a billing type.');
+        return;
+      }
+
+      const billingId = formatBillingId(new Date().toISOString(), getStoredBillings().length + 1);
+      const formattedAmount = formatCurrency(parseMoney(billableAmountValue));
+      const billingRecord = upsertBillingRecord({
+        billingId,
+        projectStorageKey: activeBillingProject.storageKey || `quotation:${activeBillingProject.sourceQuotationId || activeBillingProject.sourceQuotationRef || activeBillingProject.projectId}`,
+        projectId: activeBillingProject.projectId || '',
+        sourceQuotationId: activeBillingProject.sourceQuotationId ?? null,
+        sourceQuotationRef: activeBillingProject.sourceQuotationRef || '',
+        projectName: activeBillingProject.projectName || '',
+        companyName: activeBillingProject.companyName || '',
+        companyAddress: activeBillingProject.companyAddress || '',
+        salesOfficer: activeBillingProject.salesOfficer || '',
+        contactPerson: activeBillingProject.contactPerson || '',
+        contactNo: activeBillingProject.contactNo || '',
+        email: activeBillingProject.email || '',
+        startDate: activeBillingProject.startDate || '',
+        targetCompletionDate: activeBillingProject.targetCompletionDate || '',
+        projectStatus: activeBillingProject.projectStatus || '',
+        totalAccomplishment: activeBillingProject.totalAccomplishment || '',
+        billingType: billingType.value,
+        billableAmount: formattedAmount,
+        createdAt: new Date().toISOString()
+      });
+
+      updateProjectBillingRecord(activeBillingProject, billingRecord);
+      localStorage.removeItem('billing_form_source_project');
+      setNotice(`Billing saved for ${billingRecord.projectName} as ${billingRecord.billingType} amount ${formattedAmount}.`, 'success');
+      window.location.href = 'projects.html';
+    });
+
+    billingCancelBtn.addEventListener('click', function(){
+      window.location.href = 'projects.html';
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', function(){
+      try{ localStorage.removeItem('demo_logged_in'); }catch(e){}
+      window.location.href = 'index.html';
+    });
+
+    resetBillingVerificationState();
+    loadBillingProject();
+  </script>
+</body>
+</html>

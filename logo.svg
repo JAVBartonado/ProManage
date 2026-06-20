@@ -1,0 +1,11 @@
+<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="logoTitle logoDesc">
+  <title id="logoTitle">Atmos Climate Industries logo</title>
+  <desc id="logoDesc">A centered eight-spoke green star icon on a transparent background.</desc>
+  <rect width="120" height="120" fill="transparent"/>
+  <g stroke="#00510E" stroke-width="8" stroke-linecap="square">
+    <line x1="60" y1="12" x2="60" y2="108"/>
+    <line x1="12" y1="60" x2="108" y2="60"/>
+    <line x1="24" y1="24" x2="96" y2="96"/>
+    <line x1="24" y1="96" x2="96" y2="24"/>
+  </g>
+</svg>

@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Quotation — ATMOS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="dashboard-page">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="logo.svg" alt="ATMOS logo" width="40" height="40">
+        <div>
+          <div class="sidebar-title">ATMOS CLIMATE INDUSTRIES</div>
+          <div class="sidebar-subtitle">Project Portal</div>
+        </div>
+      </div>
+      <nav class="sidebar-menu">
+        <a href="dashboard.html">Dashboard</a>
+        <a class="active" href="quotation.html">Quotation</a>
+        <a href="projects.html">Projects</a>
+        <a href="billing.html">Billing</a>
+        <a href="#">Sales</a>
+        <a href="#">Calendar</a>
+        <a href="#">Map</a>
+        <a href="#">Directory</a>
+        <a href="#">Activity Logs</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">Signed in as</div>
+        <div class="sidebar-user-name">Seismo Philippines</div>
+        <button id="logoutBtn" class="logout-btn">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1>Quotation</h1>
+          <p>Quotations sent by Business Unit</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="header-left">
+          <div class="search-area">
+            <input id="quotationSearchInput" class="search-input" placeholder="Search Quotation No, Project Name...">
+          </div>
+
+          <div class="filters-row">
+            <button id="viewModeToggleBtn" class="pill-btn view-mode-btn" type="button" aria-label="Switch to list view" title="Switch to list view"></button>
+            <button id="quotationNoFilterBtn" class="pill-btn active">Quotation No</button>
+            <button id="projectNameFilterBtn" class="pill-btn">Project Name</button>
+            <select id="businessUnitFilterSelect" class="pill-select" aria-label="Filter by business unit">
+              <option value="all">All Business Unit</option>
+              <option value="atmos">Atmos Climate</option>
+              <option value="colossal">Colossal Construction</option>
+              <option value="seismo">Seismo Trading</option>
+              <option value="other">Other Business Unit</option>
+            </select>
+            <div class="filter-dropdown" id="salesOfficerFilterDropdown">
+              <button id="salesOfficerFilterBtn" class="pill-btn" type="button" aria-expanded="false">Sales Officer</button>
+              <div id="salesOfficerFilterMenu" class="filter-dropdown-menu" role="menu" aria-label="Sales Officer filter options">
+                <label class="filter-check-item"><input type="checkbox" value="Reginald De Leon"> Reginald De Leon</label>
+                <label class="filter-check-item"><input type="checkbox" value="Jade Angelo Bartonado"> Jade Angelo Bartonado</label>
+                <label class="filter-check-item"><input type="checkbox" value="Jhayvee Javier"> Jhayvee Javier</label>
+                <label class="filter-check-item"><input type="checkbox" value="Darwin Maldia"> Darwin Maldia</label>
+                <label class="filter-check-item"><input type="checkbox" value="Junjon Aquino"> Junjon Aquino</label>
+              </div>
+            </div>
+            <div class="filter-dropdown" id="statusFilterDropdown">
+              <button id="statusFilterBtn" class="pill-btn" type="button" aria-expanded="false">Status</button>
+              <div id="statusFilterMenu" class="filter-dropdown-menu" role="menu" aria-label="Status filter options">
+                <label class="filter-check-item"><input type="checkbox" value="Preparing"> Preparing</label>
+                <label class="filter-check-item"><input type="checkbox" value="Submitted"> Submitted</label>
+                <label class="filter-check-item"><input type="checkbox" value="Revised"> Revised</label>
+                <label class="filter-check-item"><input type="checkbox" value="Cancelled"> Cancelled</label>
+                <label class="filter-check-item"><input type="checkbox" value="Under Review"> Under Review</label>
+                <label class="filter-check-item"><input type="checkbox" value="Rejected"> Rejected</label>
+                <label class="filter-check-item"><input type="checkbox" value="On hold"> On hold</label>
+                <label class="filter-check-item"><input type="checkbox" value="Approved"> Approved</label>
+              </div>
+            </div>
+            <button id="clientFilterBtn" class="pill-btn">Client</button>
+            <button id="contactPersonFilterBtn" class="pill-btn">Contact Person</button>
+            <button id="amountFilterBtn" class="pill-btn">Amount</button>
+            <button id="dateFilterBtn" class="pill-btn">Date</button>
+          </div>
+        </div>
+        <div class="header-right">
+          <button id="createQuoteBtn" class="create-quote-btn">+ New Quotation</button>
+        </div>
+      </div>
+
+      <section class="sales-list">
+      </section>
+
+    </main>
+  </div>
+
+  <!-- New Quotation Modal -->
+  <div id="quotationModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>New Quotation Submission</h2>
+        <button class="modal-close">&times;</button>
+      </div>
+
+      <form id="quotationForm" class="quotation-form">
+        <p class="form-intro">Verify your portal account first. Fields marked with <span class="required">*</span> are required.</p>
+
+        <div class="form-section">
+          <div class="form-label">Your portal account <span class="required">*</span></div>
+          <div class="form-hint">Only Admin, Team Head, and Sales accounts can submit. Project options appear after verification.</div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label>Email <span class="required">*</span></label>
+              <input type="email" placeholder="name@company.com" required>
+            </div>
+            <div class="form-group verification-password-field">
+              <label>Password <span class="required">*</span></label>
+              <input id="quotationAccountPassword" type="password" placeholder="••••••••" required>
+              <button type="button" class="eye-btn" data-toggle-password="quotationAccountPassword" aria-label="Show password" aria-pressed="false">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 5c5 0 9 4 9 7s-4 7-9 7-9-4-9-7 4-7 9-7z" stroke="#374151" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="12" cy="12" r="3" stroke="#374151" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="verify-btn">Verify account</button>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <label>Business Unit <span class="required">*</span></label>
+          <select name="businessUnit" required>
+            <option value="">Select Business Unit...</option>
+            <option>Atmos Climate Industries</option>
+            <option>Colossal Construction</option>
+            <option>Seismo Trading</option>
+            <option>Other Business Unit</option>
+          </select>
+        </div>
+
+        <div class="form-section">
+          <label>Sales Officer <span class="required">*</span></label>
+          <select name="salesOfficer" required>
+            <option value="">Select Sales Officer...</option>
+            <option>Reginald De Leon</option>
+            <option>Jade Angelo Bartonado</option>
+            <option>Jhayvee Javier</option>
+            <option>Darwin Maldia</option>
+            <option>Junjon Aquino</option>
+          </select>
+        </div>
+
+        <div class="form-section">
+          <div class="form-row" style="grid-template-columns: 1fr;">
+            <div class="form-group">
+              <label>Project Name <span class="required">*</span></label>
+              <input type="text" name="projectName" placeholder="Supply and Installation of Air Conditioning Units" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <label>Sale type <span class="required">*</span></label>
+          <div class="sale-type-buttons">
+            <button type="button" class="sale-type-btn">Supply</button>
+            <button type="button" class="sale-type-btn">Installation</button>
+            <button type="button" class="sale-type-btn">Maintenance</button>
+            <button type="button" class="sale-type-btn">Troubleshooting</button>
+            <button type="button" class="sale-type-btn">Commission</button>
+            <button type="button" class="sale-type-btn">Other Services</button>
+          </div>
+        </div>
+
+        <div class="section-divider">Client Details</div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Company name <span class="required">*</span></label>
+            <input type="text" name="companyName" placeholder="Company name" required>
+          </div>
+          <div class="form-group">
+            <label>Company Address <span class="required">*</span></label>
+            <input type="text" name="companyAddress" placeholder="City, Province" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Contact Person</label>
+            <input type="text" name="contactPerson" placeholder="Juan Dela Cruz">
+          </div>
+          <div class="form-group">
+            <label>Contact No.</label>
+            <input type="tel" name="contactNo" placeholder="906 123 4567">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Designation <span class="required">*</span></label>
+            <input type="text" name="designation" placeholder="Procurement Officer" required>
+          </div>
+          <div class="form-group">
+            <label>Email <span class="required">*</span></label>
+            <input type="email" name="clientEmail" placeholder="username@company.com" required>
+          </div>
+        </div>
+
+        <div class="section-divider">Quotation Details</div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Quotation ref # <span class="required">*</span></label>
+            <input type="text" name="quotationRefNo" placeholder="e.g., ACI_QUO001_20260101_R0" required>
+          </div>
+          <div class="form-group">
+            <label>Quotation amount <span class="required">*</span></label>
+            <input type="text" name="quotationAmount" placeholder="0.00" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date quotation submitted <span class="required">*</span></label>
+            <input type="date" name="dateSubmitted" required>
+          </div>
+          <div class="form-group">
+            <label>Quotation file <span class="required">*</span></label>
+            <input type="file" name="quotationFile" required>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <label>Notes / description</label>
+          <textarea name="notes" placeholder="Add any additional notes..." rows="5"></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" id="deleteQuotationBtn" class="btn-danger" style="display:none;">Delete Quotation</button>
+          <button type="button" class="btn-secondary modal-close-btn">Cancel</button>
+          <button type="submit" class="btn-primary">Submit Quotation</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Quotation Detail Modal -->
+  <div id="quotationDetailModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Quotation Details</h2>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="quotation-form" id="quotationDetailContent"></div>
+    </div>
+  </div>
+  
+  <!-- Update Status Modal -->
+  <div id="statusModal" class="modal">
+    <div class="modal-content" style="max-width:620px;">
+      <div class="modal-header">
+        <h2>Update Quotation Status</h2>
+        <button type="button" class="status-modal-close">&times;</button>
+      </div>
+      <form id="statusForm" class="quotation-form">
+        <p class="form-intro">Verify your account first, then select the new status.</p>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email <span class="required">*</span></label>
+            <input type="email" id="statusEmail" placeholder="name@company.com" required>
+          </div>
+          <div class="form-group verification-password-field">
+            <label>Password <span class="required">*</span></label>
+            <input type="password" id="statusPassword" placeholder="••••••••" required>
+            <button type="button" class="eye-btn" data-toggle-password="statusPassword" aria-label="Show password" aria-pressed="false">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 5c5 0 9 4 9 7s-4 7-9 7-9-4-9-7 4-7 9-7z" stroke="#374151" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="12" cy="12" r="3" stroke="#374151" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" id="statusVerifyBtn" class="verify-btn">Verify account</button>
+        </div>
+
+        <div class="form-section">
+          <label>Status <span class="required">*</span></label>
+          <select id="statusSelect" disabled required>
+            <option value="Preparing">Preparing</option>
+            <option value="Submitted">Submitted</option>
+            <option value="Revised" disabled>Revised</option>
+            <option value="Cancelled">Cancelled</option>
+            <option value="Under Review">Under Review</option>
+            <option value="Rejected">Rejected</option>
+            <option value="On hold">On hold</option>
+            <option value="Approved">Approved</option>
+          </select>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" id="statusCancelBtn" class="btn-secondary">Cancel</button>
+          <button type="submit" id="statusSaveBtn" class="btn-primary" disabled>Update Status</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('quotationModal');
+    const createQuoteBtn = document.getElementById('createQuoteBtn');
+    const quotationNoFilterBtn = document.getElementById('quotationNoFilterBtn');
+    const projectNameFilterBtn = document.getElementById('projectNameFilterBtn');
+    const clientFilterBtn = document.getElementById('clientFilterBtn');
+    const contactPersonFilterBtn = document.getElementById('contactPersonFilterBtn');
+    const amountFilterBtn = document.getElementById('amountFilterBtn');
+    const dateFilterBtn = document.getElementById('dateFilterBtn');
+    const viewModeToggleBtn = document.getElementById('viewModeToggleBtn');
+    const quotationSearchInput = document.getElementById('quotationSearchInput');
+    const businessUnitFilterSelect = document.getElementById('businessUnitFilterSelect');
+    const salesOfficerFilterDropdown = document.getElementById('salesOfficerFilterDropdown');
+    const salesOfficerFilterBtn = document.getElementById('salesOfficerFilterBtn');
+    const salesOfficerFilterMenu = document.getElementById('salesOfficerFilterMenu');
+    const salesOfficerFilterChecks = Array.from(salesOfficerFilterMenu.querySelectorAll('input[type="checkbox"]'));
+    const statusFilterDropdown = document.getElementById('statusFilterDropdown');
+    const statusFilterBtn = document.getElementById('statusFilterBtn');
+    const statusFilterMenu = document.getElementById('statusFilterMenu');
+    const statusFilterChecks = Array.from(statusFilterMenu.querySelectorAll('input[type="checkbox"]'));
+    const modalCloseBtns = document.querySelectorAll('.modal-close, .modal-close-btn');
+    const quotationForm = document.getElementById('quotationForm');
+    const quotationModalTitle = modal.querySelector('.modal-header h2');
+    const verifyBtn = document.querySelector('.verify-btn');
+    const submitBtn = quotationForm.querySelector('button[type="submit"]');
+    const deleteQuotationBtn = document.getElementById('deleteQuotationBtn');
+    const amountInput = quotationForm.querySelector('input[name="quotationAmount"]');
+    const quotationFileInput = quotationForm.querySelector('input[name="quotationFile"]');
+    const PORTAL_EMAIL = 'SeismoPhilippines@gmail.com';
+    const PORTAL_PASSWORD = 'SeismoPhilippines2026';
+    const STATUS_OPTIONS = ['Preparing', 'Submitted', 'Revised', 'Cancelled', 'Under Review', 'Rejected', 'On hold', 'Approved'];
+    let activeSortField = 'quotationNo';
+    let quotationIdSortDirection = 'desc';
+    let projectNameSortDirection = 'asc';
+    let companySortDirection = 'asc';
+    let contactPersonSortDirection = 'asc';
+    let amountSortDirection = 'asc';
+    let dateSortDirection = 'asc';
+    let searchQuery = '';
+    let quotationViewMode = 'card';
+    let businessUnitFilterValue = 'all';
+    const selectedSalesOfficerFilters = new Set();
+    const selectedStatusFilters = new Set();
+    const statusModal = document.getElementById('statusModal');
+    const statusForm = document.getElementById('statusForm');
+    const statusVerifyBtn = document.getElementById('statusVerifyBtn');
+    const statusSaveBtn = document.getElementById('statusSaveBtn');
+    const statusCancelBtn = document.getElementById('statusCancelBtn');
+    const statusEmailInput = document.getElementById('statusEmail');
+    const statusPasswordInput = document.getElementById('statusPassword');
+    const statusSelect = document.getElementById('statusSelect');
+    const statusModalCloseBtn = statusModal.querySelector('.status-modal-close');
+
+    function formatCurrencyInput(value) {
+      const numeric = value.replace(/[^0-9.]/g, '');
+      if (!numeric) return '';
+
+      const parts = numeric.split('.');
+      const integerPart = parts[0].replace(/^0+(?=\d)/, '') || '0';
+      const formattedInteger = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      const decimalPart = parts[1] ? parts[1].slice(0, 2) : '';
+      return decimalPart ? `${formattedInteger}.${decimalPart}` : formattedInteger;
+    }
+
+    function formatCurrencyValue(value) {
+      const numeric = value.replace(/,/g, '').trim();
+      if (!numeric) return '';
+      const number = parseFloat(numeric);
+      if (Number.isNaN(number)) return '';
+      return number.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    }
+
+    function getQuotationSubmittedYear(quotation){
+      const dateValue = quotation?.dateSubmitted;
+      if(!dateValue){
+        return String(new Date().getFullYear());
+      }
+      const parsedDate = new Date(dateValue);
+      const year = parsedDate.getFullYear();
+      if(Number.isNaN(year)){
+        return String(new Date().getFullYear());
+      }
+      return String(year);
+    }
+
+    function formatQuotationCardId(year, sequence){
+      return `QUO${year}-${String(sequence).padStart(3, '0')}`;
+    }
+
+    function applyCreationOrderIds(quotations){
+      const sorted = [...quotations].sort((a, b) => Number(a.id) - Number(b.id));
+      const countersByYear = {};
+
+      sorted.forEach(quotation => {
+        const year = getQuotationSubmittedYear(quotation);
+        countersByYear[year] = (countersByYear[year] || 0) + 1;
+        quotation.quotationCardId = formatQuotationCardId(year, countersByYear[year]);
+      });
+      return quotations;
+    }
+
+    function getQuotationCardSortValue(quotation){
+      const match = (quotation.quotationCardId || '').match(/^QUO(\d{4})-(\d+)$/i);
+      if(match){
+        const year = parseInt(match[1], 10);
+        const sequence = parseInt(match[2], 10);
+        return (year * 10000) + sequence;
+      }
+      return Number(quotation.id) || 0;
+    }
+
+    function sortQuotationsByCardId(quotations){
+      const sorted = [...quotations].sort((a, b) => getQuotationCardSortValue(a) - getQuotationCardSortValue(b));
+      if(quotationIdSortDirection === 'desc'){
+        sorted.reverse();
+      }
+      return sorted;
+    }
+
+    function sortQuotationsByProjectName(quotations){
+      const sorted = [...quotations].sort((a, b) => {
+        const left = (a.projectName || '').toLowerCase();
+        const right = (b.projectName || '').toLowerCase();
+        return left.localeCompare(right);
+      });
+      if(projectNameSortDirection === 'desc'){
+        sorted.reverse();
+      }
+      return sorted;
+    }
+
+    function sortQuotationsByCompanyName(quotations){
+      const sorted = [...quotations].sort((a, b) => {
+        const left = (a.companyName || '').toLowerCase();
+        const right = (b.companyName || '').toLowerCase();
+        return left.localeCompare(right);
+      });
+      if(companySortDirection === 'desc'){
+        sorted.reverse();
+      }
+      return sorted;
+    }
+
+    function sortQuotationsByContactPerson(quotations){
+      const sorted = [...quotations].sort((a, b) => {
+        const left = (a.contactPerson || '').toLowerCase();
+        const right = (b.contactPerson || '').toLowerCase();
+        return left.localeCompare(right);
+      });
+      if(contactPersonSortDirection === 'desc'){
+        sorted.reverse();
+      }
+      return sorted;
+    }
+
+    function sortQuotationsByAmount(quotations){
+      const sorted = [...quotations].sort((a, b) => {
+        const amountA = parseFloat(a.quotationAmount) || 0;
+        const amountB = parseFloat(b.quotationAmount) || 0;
+        return amountA - amountB;
+      });
+      if(amountSortDirection === 'desc'){
+        sorted.reverse();
+      }
+      return sorted;
+    }
+
+    function sortQuotationsByDate(quotations){
+      const sorted = [...quotations].sort((a, b) => {
+        const dateA = new Date(a.dateSubmitted) || new Date(0);
+        const dateB = new Date(b.dateSubmitted) || new Date(0);
+        return dateA - dateB;
+      });
+      if(dateSortDirection === 'desc'){
+        sorted.reverse();
+      }
+      return sorted;
+    }
+
+    function sortQuotations(quotations){
+      if(activeSortField === 'projectName'){
+        return sortQuotationsByProjectName(quotations);
+      }
+      if(activeSortField === 'company'){
+        return sortQuotationsByCompanyName(quotations);
+      }
+      if(activeSortField === 'contactPerson'){
+        return sortQuotationsByContactPerson(quotations);
+      }
+      if(activeSortField === 'amount'){
+        return sortQuotationsByAmount(quotations);
+      }
+      if(activeSortField === 'date'){
+        return sortQuotationsByDate(quotations);
+      }
+      return sortQuotationsByCardId(quotations);
+    }
+
+    function matchesBusinessUnitFilter(quotation){
+      const value = (quotation.businessUnit || '').toLowerCase();
+      if(businessUnitFilterValue === 'all') return true;
+      if(businessUnitFilterValue === 'atmos') return value.includes('atmos climate');
+      if(businessUnitFilterValue === 'colossal') return value.includes('colossal');
+      if(businessUnitFilterValue === 'seismo') return value.includes('seismo trading');
+      if(businessUnitFilterValue === 'other'){
+        return !value.includes('atmos climate') && !value.includes('colossal') && !value.includes('seismo trading');
+      }
+      return true;
+    }
+
+    function matchesSalesOfficerFilter(quotation){
+      if(selectedSalesOfficerFilters.size === 0){
+        return true;
+      }
+      return selectedSalesOfficerFilters.has((quotation.salesOfficer || '').trim());
+    }
+
+    function matchesStatusFilter(quotation){
+      if(selectedStatusFilters.size === 0){
+        return true;
+      }
+      return selectedStatusFilters.has(quotation.status || 'Submitted');
+    }
+
+    function matchesSearchFilter(quotation){
+      const query = searchQuery.trim().toLowerCase();
+      if(!query){
+        return true;
+      }
+
+      const searchableValues = [
+        quotation.quotationCardId,
+        quotation.quotationRefNo,
+        quotation.projectName,
+        quotation.companyName,
+        quotation.contactPerson,
+        quotation.contactNo,
+        quotation.email,
+        quotation.salesOfficer,
+        quotation.quotationAmount,
+        quotation.status
+      ];
+
+      return searchableValues.some(value => String(value || '').toLowerCase().includes(query));
+    }
+
+    function updateQuotationNoFilterLabel(){
+      quotationNoFilterBtn.textContent = quotationIdSortDirection === 'asc'
+        ? 'Quotation No \u2191'
+        : 'Quotation No \u2193';
+
+      projectNameFilterBtn.textContent = projectNameSortDirection === 'asc'
+        ? 'Project Name \u2191'
+        : 'Project Name \u2193';
+
+      clientFilterBtn.textContent = companySortDirection === 'asc'
+        ? 'Client \u2191'
+        : 'Client \u2193';
+
+      contactPersonFilterBtn.textContent = contactPersonSortDirection === 'asc'
+        ? 'Contact Person \u2191'
+        : 'Contact Person \u2193';
+
+      amountFilterBtn.textContent = amountSortDirection === 'asc'
+        ? 'Amount \u2191'
+        : 'Amount \u2193';
+
+      dateFilterBtn.textContent = dateSortDirection === 'asc'
+        ? 'Date \u2191'
+        : 'Date \u2193';
+
+      quotationNoFilterBtn.classList.toggle('active', activeSortField === 'quotationNo');
+      projectNameFilterBtn.classList.toggle('active', activeSortField === 'projectName');
+      clientFilterBtn.classList.toggle('active', activeSortField === 'company');
+      contactPersonFilterBtn.classList.toggle('active', activeSortField === 'contactPerson');
+      amountFilterBtn.classList.toggle('active', activeSortField === 'amount');
+      dateFilterBtn.classList.toggle('active', activeSortField === 'date');
+    }
+
+    function updateBusinessUnitFilterStyle(){
+      businessUnitFilterSelect.classList.toggle('active', businessUnitFilterValue !== 'all');
+    }
+
+    function updateSalesOfficerFilterStyle(){
+      const isActive = selectedSalesOfficerFilters.size > 0;
+      salesOfficerFilterBtn.classList.toggle('active', isActive);
+      salesOfficerFilterBtn.textContent = isActive
+        ? `Sales Officer (${selectedSalesOfficerFilters.size})`
+        : 'Sales Officer';
+    }
+
+    function updateStatusFilterStyle(){
+      const isActive = selectedStatusFilters.size > 0;
+      statusFilterBtn.classList.toggle('active', isActive);
+      statusFilterBtn.textContent = isActive
+        ? `Status (${selectedStatusFilters.size})`
+        : 'Status';
+    }
+
+    function updateViewModeButton(){
+      const isListView = quotationViewMode === 'list';
+      viewModeToggleBtn.classList.toggle('active', isListView);
+      viewModeToggleBtn.setAttribute('aria-label', isListView ? 'Switch to card view' : 'Switch to list view');
+      viewModeToggleBtn.setAttribute('title', isListView ? 'Switch to card view' : 'Switch to list view');
+      viewModeToggleBtn.innerHTML = isListView
+        ? '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3" width="6" height="6" rx="1.5"></rect><rect x="11.5" y="3" width="6" height="6" rx="1.5"></rect><rect x="2.5" y="11" width="6" height="6" rx="1.5"></rect><rect x="11.5" y="11" width="6" height="6" rx="1.5"></rect></svg>'
+        : '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="2.5" rx="1.25"></rect><rect x="3" y="8.75" width="14" height="2.5" rx="1.25"></rect><rect x="3" y="13.5" width="14" height="2.5" rx="1.25"></rect></svg>';
+    }
+
+    function getBaseQuotationRef(refNo){
+      return (refNo || '').trim().replace(/_R\d+$/i, '');
+    }
+
+    function getRevisionNumber(refNo){
+      const match = (refNo || '').trim().match(/_R(\d+)$/i);
+      return match ? parseInt(match[1], 10) : 0;
+    }
+
+    function getNextRevisionRefNo(currentRefNo){
+      const baseRef = getBaseQuotationRef(currentRefNo);
+      const quotations = JSON.parse(localStorage.getItem('quotations')) || [];
+      let maxRevision = 0;
+
+      quotations.forEach(item => {
+        if(getBaseQuotationRef(item.quotationRefNo) === baseRef){
+          const revision = getRevisionNumber(item.quotationRefNo);
+          if(revision > maxRevision){
+            maxRevision = revision;
+          }
+        }
+      });
+
+      return `${baseRef}_R${maxRevision + 1}`;
+    }
+
+    function getRevisedOriginIds(quotations){
+      const groups = {};
+
+      quotations.forEach(item => {
+        const baseRef = getBaseQuotationRef(item.quotationRefNo);
+        if(!groups[baseRef]){
+          groups[baseRef] = [];
+        }
+        groups[baseRef].push(item);
+      });
+
+      const revisedOriginIds = new Set();
+
+      quotations.forEach(item => {
+        if(item.revisedFromQuotationId !== undefined && item.revisedFromQuotationId !== null){
+          revisedOriginIds.add(item.revisedFromQuotationId);
+        }
+      });
+
+      Object.values(groups).forEach(group => {
+        const hasRevision = group.some(item => getRevisionNumber(item.quotationRefNo) > 0);
+        if(!hasRevision){
+          return;
+        }
+
+        const firstQuotation = [...group].sort((a, b) => Number(a.id) - Number(b.id))[0];
+        if(firstQuotation){
+          revisedOriginIds.add(firstQuotation.id);
+        }
+      });
+
+      return revisedOriginIds;
+    }
+
+    function isStatusLockedToRevised(quotation, revisedOriginIds){
+      return revisedOriginIds.has(quotation.id);
+    }
+
+    function getDisplayStatus(quotation, isRevisedOrigin){
+      if(isRevisedOrigin){
+        return 'Revised';
+      }
+      if(getRevisionNumber(quotation.quotationRefNo) > 0 && (quotation.status || 'Submitted') === 'Revised'){
+        return 'Submitted';
+      }
+      return quotation.status || 'Submitted';
+    }
+
+    function getBusinessUnitTag(businessUnit){
+      const value = (businessUnit || '').toLowerCase();
+      if(value.includes('atmos climate')) return 'Atmos Climate';
+      if(value.includes('colossal')) return 'Colossal Constrction';
+      if(value.includes('seismo trading')) return 'Seismo Trading';
+      return 'Other Business';
+    }
+
+    function readFileAsDataUrl(file){
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function viewUploadedQuotationFile(quotation){
+      if(!quotation.quotationFileDataUrl){
+        alert('No uploaded quotation file found for this record.');
+        return;
+      }
+
+      window.open(quotation.quotationFileDataUrl, '_blank');
+    }
+
+    function openProjectFormFromApprovedQuotation(quotation, options = {}){
+      const { pendingApproval = false } = options;
+      try{
+        const projectPayload = pendingApproval ? {
+          ...quotation,
+          sourceQuotationId: quotation.id,
+          pendingApproval: true,
+          requestedStatus: 'Approved'
+        } : quotation;
+        localStorage.setItem('approved_quotation_for_project_form', JSON.stringify(projectPayload));
+      }catch(e){
+        alert('Unable to prepare project form data. Please try again.');
+        return;
+      }
+      window.location.href = 'projects.html?source=quotation';
+    }
+
+    let statusAccountVerified = false;
+    let statusEditingQuotationId = null;
+
+    function resetStatusVerificationState(){
+      statusAccountVerified = false;
+      statusVerifyBtn.textContent = 'Verify account';
+      statusVerifyBtn.style.backgroundColor = '';
+      statusVerifyBtn.style.color = '';
+      statusVerifyBtn.disabled = false;
+      statusSelect.disabled = true;
+      statusSaveBtn.disabled = true;
+      statusSaveBtn.style.opacity = '0.5';
+      statusSaveBtn.style.cursor = 'not-allowed';
+    }
+
+    function openStatusModal(quotation){
+      statusEditingQuotationId = quotation.id;
+      statusForm.reset();
+      statusSelect.value = quotation.status || 'Submitted';
+      resetStatusVerificationState();
+      statusModal.style.display = 'flex';
+    }
+
+    function closeStatusModal(){
+      statusModal.style.display = 'none';
+      statusEditingQuotationId = null;
+      resetStatusVerificationState();
+    }
+
+    function updateQuotationStatus(quotation){
+      const quotations = JSON.parse(localStorage.getItem('quotations')) || [];
+      const revisedOriginIds = getRevisedOriginIds(quotations);
+      if(isStatusLockedToRevised(quotation, revisedOriginIds)){
+        alert('Status is locked to Revised for revised quotations.');
+        return;
+      }
+      openStatusModal(quotation);
+    }
+
+    function deleteQuotationFromEdit(){
+      if(!accountVerified){
+        alert('Please verify your account first.');
+        return;
+      }
+
+      if(!editingQuotationId){
+        return;
+      }
+
+      let quotations = JSON.parse(localStorage.getItem('quotations')) || [];
+      const targetQuotation = quotations.find(item => item.id === editingQuotationId);
+      if(!targetQuotation){
+        alert('Quotation not found.');
+        return;
+      }
+
+      const deleteConfirmation = prompt('Confirm delete by typing DELETE');
+      if(deleteConfirmation === null){
+        return;
+      }
+
+      if(deleteConfirmation.trim() !== 'DELETE'){
+        alert('Delete confirmation failed. Type DELETE exactly to proceed.');
+        return;
+      }
+
+      quotations = quotations.filter(item => item.id !== editingQuotationId);
+      quotations = applyCreationOrderIds(quotations);
+      localStorage.setItem('quotations', JSON.stringify(quotations));
+
+      modal.style.display = 'none';
+      quotationForm.reset();
+      setSaleTypeButtons([]);
+      editingQuotationId = null;
+      quotationModalTitle.textContent = 'New Quotation Submission';
+      submitBtn.textContent = 'Submit Quotation';
+      quotationFileInput.required = true;
+      deleteQuotationBtn.style.display = 'none';
+      resetVerificationState();
+      loadQuotations();
+      alert('Quotation deleted successfully.');
+    }
+
+    amountInput.addEventListener('input', function(e) {
+      const cursorPosition = e.target.selectionStart;
+      const originalLength = e.target.value.length;
+      e.target.value = formatCurrencyInput(e.target.value);
+      const newLength = e.target.value.length;
+      const diff = newLength - originalLength;
+      e.target.selectionEnd = cursorPosition + diff;
+    });
+
+    amountInput.addEventListener('blur', function(e) {
+      if (e.target.value) {
+        e.target.value = formatCurrencyValue(e.target.value);
+      }
+    });
+    
+    let accountVerified = false;
+    let editingQuotationId = null;
+      let revisionSourceQuotationId = null;
+
+    function resetVerificationState(){
+      accountVerified = false;
+      verifyBtn.textContent = 'Verify account';
+      verifyBtn.style.backgroundColor = '';
+      verifyBtn.style.color = '';
+      verifyBtn.disabled = false;
+      updateSubmitButtonState();
+    }
+
+    function setSaleTypeButtons(selectedSaleTypes){
+      saleTypeButtons.forEach(button => {
+        const isActive = selectedSaleTypes.includes(button.textContent.trim());
+        button.classList.toggle('active', isActive);
+      });
+    }
+
+    function openCreateQuotationForm(){
+      editingQuotationId = null;
+      revisionSourceQuotationId = null;
+      quotationModalTitle.textContent = 'New Quotation Submission';
+      submitBtn.textContent = 'Submit Quotation';
+      quotationFileInput.required = true;
+      deleteQuotationBtn.style.display = 'none';
+      quotationForm.reset();
+      setSaleTypeButtons([]);
+      resetVerificationState();
+      modal.style.display = 'flex';
+    }
+
+    function openEditQuotationForm(quotation){
+      editingQuotationId = quotation.id;
+      revisionSourceQuotationId = null;
+      quotationModalTitle.textContent = 'Edit Quotation';
+      submitBtn.textContent = 'Update Quotation';
+      quotationFileInput.required = false;
+      deleteQuotationBtn.style.display = 'inline-flex';
+      deleteQuotationBtn.disabled = true;
+      quotationForm.reset();
+
+      quotationForm.querySelector('[name="businessUnit"]').value = quotation.businessUnit || '';
+      quotationForm.querySelector('[name="salesOfficer"]').value = quotation.salesOfficer || '';
+      quotationForm.querySelector('[name="projectName"]').value = quotation.projectName || '';
+      quotationForm.querySelector('[name="companyName"]').value = quotation.companyName || '';
+      quotationForm.querySelector('[name="companyAddress"]').value = quotation.companyAddress || '';
+      quotationForm.querySelector('[name="contactPerson"]').value = quotation.contactPerson || '';
+      quotationForm.querySelector('[name="contactNo"]').value = quotation.contactNo || '';
+      quotationForm.querySelector('[name="designation"]').value = quotation.designation || '';
+      quotationForm.querySelector('[name="clientEmail"]').value = quotation.email || '';
+      quotationForm.querySelector('[name="quotationRefNo"]').value = quotation.quotationRefNo || '';
+      amountInput.value = formatCurrencyValue(quotation.quotationAmount || '');
+      quotationForm.querySelector('[name="dateSubmitted"]').value = quotation.dateSubmitted || '';
+      quotationForm.querySelector('[name="notes"]').value = quotation.notes || '';
+      setSaleTypeButtons(quotation.saleTypes || []);
+      resetVerificationState();
+      modal.style.display = 'flex';
+    }
+
+    function openRevisionQuotationForm(quotation){
+      editingQuotationId = null;
+      revisionSourceQuotationId = quotation.id;
+      quotationModalTitle.textContent = 'Add Quotation Revision';
+      submitBtn.textContent = 'Submit Revision';
+      quotationFileInput.required = true;
+      deleteQuotationBtn.style.display = 'none';
+      quotationForm.reset();
+
+      const nextRevisionRefNo = getNextRevisionRefNo(quotation.quotationRefNo || '');
+
+      quotationForm.querySelector('[name="businessUnit"]').value = quotation.businessUnit || '';
+      quotationForm.querySelector('[name="salesOfficer"]').value = quotation.salesOfficer || '';
+      quotationForm.querySelector('[name="projectName"]').value = quotation.projectName || '';
+      quotationForm.querySelector('[name="companyName"]').value = quotation.companyName || '';
+      quotationForm.querySelector('[name="companyAddress"]').value = quotation.companyAddress || '';
+      quotationForm.querySelector('[name="contactPerson"]').value = quotation.contactPerson || '';
+      quotationForm.querySelector('[name="contactNo"]').value = quotation.contactNo || '';
+      quotationForm.querySelector('[name="designation"]').value = quotation.designation || '';
+      quotationForm.querySelector('[name="clientEmail"]').value = quotation.email || '';
+      quotationForm.querySelector('[name="quotationRefNo"]').value = nextRevisionRefNo;
+      amountInput.value = formatCurrencyValue(quotation.quotationAmount || '');
+      quotationForm.querySelector('[name="dateSubmitted"]').value = quotation.dateSubmitted || '';
+      quotationForm.querySelector('[name="notes"]').value = quotation.notes || '';
+      setSaleTypeButtons(quotation.saleTypes || []);
+      resetVerificationState();
+      modal.style.display = 'flex';
+    }
+
+    createQuoteBtn.addEventListener('click', function(){
+      openCreateQuotationForm();
+    });
+
+    deleteQuotationBtn.addEventListener('click', function(){
+      deleteQuotationFromEdit();
+    });
+
+    modalCloseBtns.forEach(btn => {
+      btn.addEventListener('click', function(){
+        modal.style.display = 'none';
+      });
+    });
+
+    modal.addEventListener('click', function(e){
+      if(e.target === modal){
+        modal.style.display = 'none';
+      }
+    });
+
+    // Account Verification
+    verifyBtn.addEventListener('click', function(e){
+      e.preventDefault();
+      const emailInput = quotationForm.querySelector('input[type="email"]');
+      const passwordInput = quotationForm.querySelector('input[type="password"]');
+      const email = emailInput.value.trim();
+      const password = passwordInput.value.trim();
+
+      // Demo credentials
+      if(email === PORTAL_EMAIL && password === PORTAL_PASSWORD){
+        accountVerified = true;
+        verifyBtn.textContent = '✓ Account Verified';
+        verifyBtn.style.backgroundColor = '#10b981';
+        verifyBtn.style.color = '#ffffff';
+        verifyBtn.disabled = true;
+        updateSubmitButtonState();
+        alert('Account verified successfully!');
+      } else {
+        alert('Invalid credentials. Please try again.');
+        accountVerified = false;
+        updateSubmitButtonState();
+      }
+    });
+
+    statusVerifyBtn.addEventListener('click', function(e){
+      e.preventDefault();
+      const email = statusEmailInput.value.trim();
+      const password = statusPasswordInput.value.trim();
+
+      if(email === PORTAL_EMAIL && password === PORTAL_PASSWORD){
+        statusAccountVerified = true;
+        statusVerifyBtn.textContent = '✓ Account Verified';
+        statusVerifyBtn.style.backgroundColor = '#10b981';
+        statusVerifyBtn.style.color = '#ffffff';
+        statusVerifyBtn.disabled = true;
+        statusSelect.disabled = false;
+        statusSaveBtn.disabled = false;
+        statusSaveBtn.style.opacity = '1';
+        statusSaveBtn.style.cursor = 'pointer';
+        alert('Account verified successfully!');
+      } else {
+        alert('Invalid credentials. Please try again.');
+      }
+    });
+
+    statusForm.addEventListener('submit', function(e){
+      e.preventDefault();
+
+      if(!statusAccountVerified){
+        alert('Please verify your account first.');
+        return;
+      }
+
+      if(!statusEditingQuotationId){
+        return;
+      }
+
+      const selectedStatus = statusSelect.value;
+      if(!STATUS_OPTIONS.includes(selectedStatus)){
+        alert('Invalid status selected.');
+        return;
+      }
+
+      if(selectedStatus === 'Revised'){
+        alert('Revised status can only be applied by creating a revision.');
+        return;
+      }
+
+      let quotations = JSON.parse(localStorage.getItem('quotations')) || [];
+      const revisedOriginIds = getRevisedOriginIds(quotations);
+      const targetQuotation = quotations.find(item => item.id === statusEditingQuotationId);
+
+      if(selectedStatus === 'Approved'){
+        if(!targetQuotation){
+          alert('Quotation not found.');
+          return;
+        }
+        closeStatusModal();
+        openProjectFormFromApprovedQuotation(targetQuotation, { pendingApproval: true });
+        alert('Complete and save the project form to finalize quotation approval.');
+        return;
+      }
+
+      quotations = quotations.map(item => item.id === statusEditingQuotationId
+        ? { ...item, status: isStatusLockedToRevised(item, revisedOriginIds) ? 'Revised' : selectedStatus }
+        : item);
+      quotations = applyCreationOrderIds(quotations);
+      localStorage.setItem('quotations', JSON.stringify(quotations));
+
+      const updatedQuotation = quotations.find(item => item.id === statusEditingQuotationId);
+      const updatedStatus = updatedQuotation?.status || selectedStatus;
+
+      closeStatusModal();
+
+      loadQuotations();
+      alert(`Status updated to ${updatedStatus}.`);
+    });
+
+    statusCancelBtn.addEventListener('click', function(){
+      closeStatusModal();
+    });
+
+    statusModalCloseBtn.addEventListener('click', function(){
+      closeStatusModal();
+    });
+
+    statusModal.addEventListener('click', function(e){
+      if(e.target === statusModal){
+        closeStatusModal();
+      }
+    });
+
+    function updateSubmitButtonState(){
+      if(accountVerified){
+        submitBtn.style.opacity = '1';
+        submitBtn.style.cursor = 'pointer';
+        submitBtn.disabled = false;
+        if(editingQuotationId){
+          deleteQuotationBtn.disabled = false;
+        }
+      } else {
+        submitBtn.style.opacity = '0.5';
+        submitBtn.style.cursor = 'not-allowed';
+        submitBtn.disabled = true;
+        deleteQuotationBtn.disabled = true;
+      }
+    }
+
+    const saleTypeButtons = document.querySelectorAll('.sale-type-btn');
+    saleTypeButtons.forEach(button => {
+      button.addEventListener('click', function(e){
+        e.preventDefault();
+        button.classList.toggle('active');
+      });
+    });
+
+    quotationForm.addEventListener('submit', async function(e){
+      e.preventDefault();
+      
+      if(!accountVerified){
+        alert('Please verify your account first.');
+        return;
+      }
+
+      if(!document.querySelector('.sale-type-btn.active')){
+        alert('Please select at least one Sale type.');
+        return;
+      }
+
+      // Collect form data
+      const formData = new FormData(quotationForm);
+      const rawAmount = amountInput.value.replace(/,/g, '').trim();
+      if (!/^[0-9]+(\.[0-9]{1,2})?$/.test(rawAmount)) {
+        alert('Please enter a valid quotation amount.');
+        return;
+      }
+
+      let quotations = JSON.parse(localStorage.getItem('quotations')) || [];
+      const existingQuotation = editingQuotationId
+        ? quotations.find(item => item.id === editingQuotationId)
+        : null;
+
+      let quotationFileName = existingQuotation?.quotationFileName || '';
+      let quotationFileDataUrl = existingQuotation?.quotationFileDataUrl || '';
+      const uploadedFile = quotationFileInput.files[0];
+
+      if(uploadedFile){
+        quotationFileName = uploadedFile.name;
+        quotationFileDataUrl = await readFileAsDataUrl(uploadedFile);
+      }
+
+      if(!quotationFileDataUrl){
+        alert('Please upload a quotation file.');
+        return;
+      }
+
+      const quotation = {
+        id: editingQuotationId || Date.now(),
+        businessUnit: formData.get('businessUnit'),
+        salesOfficer: formData.get('salesOfficer'),
+        projectName: formData.get('projectName'),
+        saleTypes: Array.from(document.querySelectorAll('.sale-type-btn.active')).map(btn => btn.textContent),
+        companyName: formData.get('companyName'),
+        companyAddress: formData.get('companyAddress'),
+        contactPerson: formData.get('contactPerson'),
+        contactNo: formData.get('contactNo'),
+        designation: formData.get('designation'),
+        email: formData.get('clientEmail'),
+        quotationRefNo: formData.get('quotationRefNo'),
+        quotationAmount: formatCurrencyValue(rawAmount),
+        dateSubmitted: formData.get('dateSubmitted'),
+        notes: formData.get('notes'),
+        quotationFileName,
+        quotationFileDataUrl,
+        status: existingQuotation?.status || 'Preparing',
+        revisedFromQuotationId: existingQuotation?.revisedFromQuotationId ?? revisionSourceQuotationId ?? null
+      };
+
+      // Save to localStorage
+      if(editingQuotationId){
+        quotations = quotations.map(item => item.id === editingQuotationId ? quotation : item);
+      } else {
+        quotations.unshift(quotation);
+      }
+      quotations = applyCreationOrderIds(quotations);
+      localStorage.setItem('quotations', JSON.stringify(quotations));
+
+      alert(editingQuotationId ? 'Quotation updated successfully!' : 'Quotation submitted successfully!');
+      modal.style.display = 'none';
+      quotationForm.reset();
+      setSaleTypeButtons([]);
+      editingQuotationId = null;
+      quotationModalTitle.textContent = 'New Quotation Submission';
+      submitBtn.textContent = 'Submit Quotation';
+      quotationFileInput.required = true;
+      deleteQuotationBtn.style.display = 'none';
+      resetVerificationState();
+      revisionSourceQuotationId = null;
+      
+      // Reload quotations display
+      loadQuotations();
+    });
+
+    // Load quotations on page load
+    function loadQuotations(){
+      let quotations = JSON.parse(localStorage.getItem('quotations')) || [];
+      const revisedOriginIds = getRevisedOriginIds(quotations);
+      quotations = quotations.map(item => ({
+        ...item,
+        status: isStatusLockedToRevised(item, revisedOriginIds)
+          ? 'Revised'
+          : (getRevisionNumber(item.quotationRefNo) > 0 && (item.status || 'Submitted') === 'Revised'
+            ? 'Submitted'
+            : (item.status || 'Submitted'))
+      }));
+      quotations = applyCreationOrderIds(quotations);
+      localStorage.setItem('quotations', JSON.stringify(quotations));
+      quotations = quotations.filter(matchesSearchFilter);
+      quotations = quotations.filter(matchesBusinessUnitFilter);
+      quotations = quotations.filter(matchesSalesOfficerFilter);
+      quotations = quotations.filter(matchesStatusFilter);
+      quotations = sortQuotations(quotations);
+      const salesList = document.querySelector('.sales-list');
+      const filteredRevisedOriginIds = getRevisedOriginIds(quotations);
+      salesList.classList.toggle('list-view', quotationViewMode === 'list');
+      salesList.innerHTML = '';
+
+      if(quotationViewMode === 'list'){
+        const listHeader = document.createElement('div');
+        listHeader.className = 'sales-list-header';
+        listHeader.innerHTML = `
+          <div>Project</div>
+          <div>Client</div>
+          <div>Contact Person</div>
+          <div>Contact No.</div>
+          <div>Date</div>
+          <div>Amount</div>
+          <div>Status</div>
+          <div>Actions</div>
+        `;
+        salesList.appendChild(listHeader);
+      }
+
+      quotations.forEach(q => {
+        const card = createQuotationCard(q, filteredRevisedOriginIds.has(q.id));
+        salesList.appendChild(card);
+      });
+    }
+
+    quotationNoFilterBtn.addEventListener('click', function(){
+      if(activeSortField === 'quotationNo'){
+        quotationIdSortDirection = quotationIdSortDirection === 'asc' ? 'desc' : 'asc';
+      } else {
+        activeSortField = 'quotationNo';
+      }
+      updateQuotationNoFilterLabel();
+      loadQuotations();
+    });
+
+    projectNameFilterBtn.addEventListener('click', function(){
+      if(activeSortField === 'projectName'){
+        projectNameSortDirection = projectNameSortDirection === 'asc' ? 'desc' : 'asc';
+      } else {
+        activeSortField = 'projectName';
+      }
+      updateQuotationNoFilterLabel();
+      loadQuotations();
+    });
+
+    clientFilterBtn.addEventListener('click', function(){
+      if(activeSortField === 'company'){
+        companySortDirection = companySortDirection === 'asc' ? 'desc' : 'asc';
+      } else {
+        activeSortField = 'company';
+      }
+      updateQuotationNoFilterLabel();
+      loadQuotations();
+    });
+
+    contactPersonFilterBtn.addEventListener('click', function(){
+      if(activeSortField === 'contactPerson'){
+        contactPersonSortDirection = contactPersonSortDirection === 'asc' ? 'desc' : 'asc';
+      } else {
+        activeSortField = 'contactPerson';
+      }
+      updateQuotationNoFilterLabel();
+      loadQuotations();
+    });
+
+    amountFilterBtn.addEventListener('click', function(){
+      if(activeSortField === 'amount'){
+        amountSortDirection = amountSortDirection === 'asc' ? 'desc' : 'asc';
+      } else {
+        activeSortField = 'amount';
+      }
+      updateQuotationNoFilterLabel();
+      loadQuotations();
+    });
+
+    dateFilterBtn.addEventListener('click', function(){
+      if(activeSortField === 'date'){
+        dateSortDirection = dateSortDirection === 'asc' ? 'desc' : 'asc';
+      } else {
+        activeSortField = 'date';
+      }
+      updateQuotationNoFilterLabel();
+      loadQuotations();
+    });
+
+    quotationSearchInput.addEventListener('input', function(){
+      searchQuery = this.value;
+      loadQuotations();
+    });
+
+    viewModeToggleBtn.addEventListener('click', function(){
+      quotationViewMode = quotationViewMode === 'card' ? 'list' : 'card';
+      updateViewModeButton();
+      loadQuotations();
+    });
+
+    businessUnitFilterSelect.addEventListener('change', function(){
+      businessUnitFilterValue = this.value;
+      updateBusinessUnitFilterStyle();
+      loadQuotations();
+    });
+
+    salesOfficerFilterBtn.addEventListener('click', function(){
+      const isOpen = salesOfficerFilterMenu.classList.toggle('open');
+      salesOfficerFilterBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    statusFilterBtn.addEventListener('click', function(){
+      const isOpen = statusFilterMenu.classList.toggle('open');
+      statusFilterBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    salesOfficerFilterChecks.forEach(check => {
+      check.addEventListener('change', function(){
+        if(this.checked){
+          selectedSalesOfficerFilters.add(this.value);
+        } else {
+          selectedSalesOfficerFilters.delete(this.value);
+        }
+        updateSalesOfficerFilterStyle();
+        loadQuotations();
+      });
+    });
+
+    statusFilterChecks.forEach(check => {
+      check.addEventListener('change', function(){
+        if(this.checked){
+          selectedStatusFilters.add(this.value);
+        } else {
+          selectedStatusFilters.delete(this.value);
+        }
+        updateStatusFilterStyle();
+        loadQuotations();
+      });
+    });
+
+    document.addEventListener('click', function(e){
+      if(!salesOfficerFilterDropdown.contains(e.target)){
+        salesOfficerFilterMenu.classList.remove('open');
+        salesOfficerFilterBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      if(!statusFilterDropdown.contains(e.target)){
+        statusFilterMenu.classList.remove('open');
+        statusFilterBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    function createQuotationCard(quotation, isRevisedOrigin){
+      const card = document.createElement('article');
+      card.className = quotationViewMode === 'list' ? 'sale-card sale-card-list' : 'sale-card';
+      card.dataset.quotationId = quotation.id;
+      
+      const dateStr = new Date(quotation.dateSubmitted).toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric'
+      });
+
+      const statusValue = getDisplayStatus(quotation, isRevisedOrigin);
+
+      if(quotationViewMode === 'list'){
+        card.innerHTML = `
+          <div class="sale-list-row">
+            <div class="sale-list-cell sale-list-main">
+              <div class="sale-list-title">${quotation.projectName}</div>
+              <div class="sale-list-submeta">${quotation.quotationRefNo} | ${quotation.quotationCardId || ''}</div>
+            </div>
+            <div class="sale-list-cell">${quotation.companyName}</div>
+            <div class="sale-list-cell">${quotation.contactPerson}</div>
+            <div class="sale-list-cell">${quotation.contactNo || '-'}</div>
+            <div class="sale-list-cell">${dateStr}</div>
+            <div class="sale-list-cell sale-list-amount">₱${formatCurrencyValue(quotation.quotationAmount)}</div>
+            <div class="sale-list-cell sale-list-status"><span class="tag">${statusValue}</span></div>
+            <div class="sale-list-actions">
+              <button class="small-btn view-quotation-btn list-icon-btn" data-id="${quotation.id}" type="button" aria-label="View Quotation" title="View Quotation">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 2.5h6L16.5 7v10.5H6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path><path d="M12 2.5V7h4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path><path d="M8 10h6M8 13h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>
+              </button>
+              <button class="action-btn view-file-btn list-icon-btn" data-id="${quotation.id}" type="button" aria-label="View" title="View">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1.8 10s3.2-5 8.2-5 8.2 5 8.2 5-3.2 5-8.2 5-8.2-5-8.2-5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path><circle cx="10" cy="10" r="2.2" fill="none" stroke="currentColor" stroke-width="1.5"></circle></svg>
+              </button>
+              <button class="action-btn edit-quotation-btn list-icon-btn" data-id="${quotation.id}" type="button" aria-label="Edit" title="Edit">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13.8 3.2l3 3L8 15H5v-3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path><path d="M12.6 4.4l3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>
+              </button>
+              <button class="action-btn update-status-btn list-icon-btn" data-id="${quotation.id}" type="button" aria-label="Update Status" title="Update Status">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 6.8V3.5h-3.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M16.2 9.6a6.3 6.3 0 1 1-2-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>
+              </button>
+              <button class="action-btn add-revision-btn list-icon-btn" data-id="${quotation.id}" type="button" aria-label="Add Revision" title="Add Revision">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4.5v11M4.5 10h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+              </button>
+            </div>
+          </div>
+        `;
+      } else {
+        card.innerHTML = `
+          <div class="sale-header">
+            <div class="sale-header-top">
+              <div class="sale-meta">${quotation.quotationRefNo}</div>
+              <div class="sale-card-id">${quotation.quotationCardId || ''}</div>
+            </div>
+            <div class="sale-header-main">
+              <div class="sale-title">${quotation.projectName}</div>
+            </div>
+          </div>
+          <div class="sale-tags">
+            <span class="tag">${statusValue}</span>
+            ${(quotation.saleTypes || []).map(type => `<span class="tag">${type}</span>`).join('') || '<span class="tag">No Sale Type</span>'}
+            <span class="tag">${quotation.salesOfficer || 'No Sales Officer'}</span>
+            <span class="tag">${getBusinessUnitTag(quotation.businessUnit)}</span>
+          </div>
+          <div class="sale-grid">
+            <div>
+              <div class="muted-label">COMPANY NAME</div>
+              <div>${quotation.companyName}</div>
+            </div>
+            <div>
+              <div class="muted-label">ADDRESS</div>
+              <div>${quotation.companyAddress}</div>
+            </div>
+            <div>
+              <div class="muted-label">CONTACT PERSON</div>
+              <div>${quotation.contactPerson}</div>
+            </div>
+            <div>
+              <div class="muted-label">CONTACT NO.</div>
+              <div>${quotation.contactNo}</div>
+            </div>
+            <div>
+              <div class="muted-label">DATE SUBMITTED</div>
+              <div>${dateStr}</div>
+            </div>
+            <div>
+              <div class="muted-label">AMOUNT</div>
+              <div>₱${formatCurrencyValue(quotation.quotationAmount)}</div>
+            </div>
+          </div>
+
+          <div class="sale-actions">
+            <div class="left">
+              <button class="small-btn view-quotation-btn" data-id="${quotation.id}">View Quotation</button>
+            </div>
+            <div class="right">
+              <button class="action-btn view-file-btn" data-id="${quotation.id}">View</button>
+              <button class="action-btn edit-quotation-btn" data-id="${quotation.id}">Edit</button>
+              <button class="action-btn update-status-btn" data-id="${quotation.id}">Update Status</button>
+              <button class="action-btn add-revision-btn" data-id="${quotation.id}">Add Revision</button>
+            </div>
+          </div>
+        `;
+      }
+      
+      card.querySelector('.view-quotation-btn').addEventListener('click', function(){
+        viewUploadedQuotationFile(quotation);
+      });
+
+      card.querySelector('.edit-quotation-btn').addEventListener('click', function(){
+        openEditQuotationForm(quotation);
+      });
+
+      card.querySelector('.view-file-btn').addEventListener('click', function(){
+        openQuotationDetail(quotation);
+      });
+
+      card.querySelector('.add-revision-btn').addEventListener('click', function(){
+        openRevisionQuotationForm(quotation);
+      });
+
+      card.querySelector('.update-status-btn').addEventListener('click', function(){
+        updateQuotationStatus(quotation);
+      });
+
+      return card;
+    }
+
+    // Load quotations on page load
+    updateQuotationNoFilterLabel();
+    updateBusinessUnitFilterStyle();
+    updateSalesOfficerFilterStyle();
+    updateStatusFilterStyle();
+    updateViewModeButton();
+    loadQuotations();
+
+    document.getElementById('logoutBtn').addEventListener('click', function(){
+      try{ localStorage.removeItem('demo_logged_in'); }catch(e){}
+      window.location.href = 'index.html';
+    });
+
+    const detailModal = document.getElementById('quotationDetailModal');
+    const detailContent = document.getElementById('quotationDetailContent');
+    const detailCloseBtns = detailModal.querySelectorAll('.modal-close');
+
+    function openQuotationDetail(quotation){
+      detailContent.innerHTML = `
+        <div class="form-section">
+          <label>Quotation Number</label>
+          <div class="form-group"><input type="text" value="${quotation.quotationRefNo}" readonly></div>
+        </div>
+        <div class="form-section">
+          <label>Project Name</label>
+          <div class="form-group"><input type="text" value="${quotation.projectName}" readonly></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Business Unit</label>
+            <input type="text" value="${quotation.businessUnit}" readonly>
+          </div>
+          <div class="form-group">
+            <label>Sales Officer</label>
+            <input type="text" value="${quotation.salesOfficer}" readonly>
+          </div>
+        </div>
+        <div class="section-divider">Client Details</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Company name</label>
+            <input type="text" value="${quotation.companyName}" readonly>
+          </div>
+          <div class="form-group">
+            <label>Company Address</label>
+            <input type="text" value="${quotation.companyAddress}" readonly>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Contact Person</label>
+            <input type="text" value="${quotation.contactPerson}" readonly>
+          </div>
+          <div class="form-group">
+            <label>Contact No.</label>
+            <input type="text" value="${quotation.contactNo}" readonly>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Designation</label>
+            <input type="text" value="${quotation.designation}" readonly>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="text" value="${quotation.email}" readonly>
+          </div>
+        </div>
+        <div class="section-divider">Quotation Details</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Quotation amount</label>
+            <input type="text" value="₱${formatCurrencyValue(quotation.quotationAmount)}" readonly>
+          </div>
+          <div class="form-group">
+            <label>Date quotation submitted</label>
+            <input type="text" value="${new Date(quotation.dateSubmitted).toLocaleDateString('en-US')}" readonly>
+          </div>
+        </div>
+        <div class="form-section">
+          <label>Notes / description</label>
+          <textarea readonly rows="5">${quotation.notes || ''}</textarea>
+        </div>
+      `;
+
+      detailModal.style.display = 'flex';
+    }
+
+    detailCloseBtns.forEach(btn => {
+      btn.addEventListener('click', function(){
+        detailModal.style.display = 'none';
+      });
+    });
+
+    detailModal.addEventListener('click', function(e){
+      if(e.target === detailModal){
+        detailModal.style.display = 'none';
+      }
+    });
+
+    // Initialize submit button state
+    updateSubmitButtonState();
+  </script>
+</body>
+</html>
